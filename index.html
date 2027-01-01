@@ -75,7 +75,7 @@ section{padding-block:clamp(34px,5vw,60px)}
 .set label,.me label,.f{display:grid;gap:6px;font-weight:800;align-content:start}
 .set label.c{display:flex;gap:12px;align-items:center;min-height:44px}
 .c input{width:24px;height:24px;min-height:0;accent-color:var(--sun);flex:none}
-.set input[type=range]{padding:0;accent-color:var(--sun);background:none}
+.set :disabled{opacity:.45}.set label:has(:disabled){color:#ffffff8c}.set input[type=range]{padding:0;accent-color:var(--sun);background:none}
 .hrs{display:flex;gap:8px;align-items:center}.hrs input{flex:1}
 .act{background:var(--sun);color:#40300a}.soft{font-size:15px;opacity:.9;max-width:66ch;margin-top:8px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -188,11 +188,11 @@ dialog::backdrop{background:#021a20b0}dialog[open]{animation:up .25s ease-out}@k
   <div class="me"><label for="nom">Nom de ton axolotl<input id="nom" maxlength="16" autocomplete="off"></label><div class="f"><span>Couleur</span><div id="skin" role="group" aria-label="Couleur"></div></div></div>
   <h3>Décors</h3><p style="margin-top:8px">Une perle par objectif atteint, une par défi réussi. Tu as <b id="prl2"></b>.</p><div id="shop"></div></div></section></div>
 <div class="view" id="v-reglages" hidden><section><div class="in nar"><h2>Réglages</h2><nav id="menu" aria-label="Réglages"><h3>Eau</h3><a href="#reglages-rappels"><b>Rappels</b><span id="r-rappels"></span></a><a href="#reglages-objectif"><b>Objectif</b><span id="r-objectif"></span></a><a href="#reglages-contenants"><b>Mes contenants</b><span id="r-contenants"></span></a><h3>Assiette</h3><a href="#reglages-extensions"><b>Suivi de l'assiette</b><span id="r-extensions"></span></a><h3>Général</h3><a href="#reglages-sommeil"><b>Sommeil</b><span id="r-sommeil"></span></a><a href="#reglages-sons"><b>Son et vibration</b><span id="r-sons"></span></a><a href="#reglages-alertes"><b>Notifications et calendrier</b><span id="r-alertes"></span></a><a href="#reglages-donnees"><b>Mes données</b><span id="r-donnees"></span></a></nav></div></section></div>
-<div class="view" id="v-reglages-rappels" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Rappels</h2><div class="set"><label for="int">Me rappeler toutes les<select id="int"></select></label><label class="c"><input id="ada" type="checkbox">Rythme adaptatif : accélérer si je suis en retard</label><label class="c"><input id="stp" type="checkbox">Arrêter une fois l'objectif atteint</label></div></div></section></div><div class="view" id="v-reglages-sons" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Son et vibration</h2><div class="set"><label class="c"><input id="snd" type="checkbox">Son des rappels</label><label for="ton">Sonnerie<select id="ton"><option value="gouttes">Gouttes</option><option value="cloche">Cloche</option><option value="bulles">Bulles</option></select></label><label for="vol"><span>Volume</span><input id="vol" type="range" min="10" max="100" step="10"></label><label class="c"><input id="vib" type="checkbox">Vibrer (téléphones compatibles)</label><button class="act" id="ply">Écouter</button></div></div></section></div><div class="view" id="v-reglages-sommeil" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Sommeil</h2><div class="set"><div class="f"><span>Je dors, en semaine</span><div class="hrs"><input id="bd" type="time" aria-label="Coucher"><span>à</span><input id="wk" type="time" aria-label="Lever"></div></div><div class="f"><label class="c" style="min-height:0"><input id="we" type="checkbox">Autres heures le week-end</label><div class="hrs" id="wer"><input id="bd2" type="time" aria-label="Coucher vendredi et samedi"><span>à</span><input id="wk2" type="time" aria-label="Lever samedi et dimanche"></div></div><label for="qt">Dernier rappel avant le coucher<select id="qt"><option value="0">Jusqu'au coucher</option><option value="30">30 minutes avant</option><option value="60">1 heure avant</option><option value="90">1 h 30 avant</option><option value="120">2 heures avant</option></select></label><p class="soft">Aucun rappel pendant que tu dors, et le niveau de l'eau ne bouge pas. La nouvelle journée commence à ton lever.</p></div></div></section></div><div class="view" id="v-reglages-objectif" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Objectif</h2><div class="set"><label for="goal"><span>Objectif : <span id="gl"></span></span><input id="goal" type="range" min="1000" max="4000" step="100"></label><label class="c"><input id="spo" type="checkbox">Je fais du sport aujourd'hui (+500 ml)</label><label class="c"><input id="hot" type="checkbox">Il fait chaud aujourd'hui (+500 ml)</label><p class="soft">L'objectif est un repère, pas un avis médical : les besoins varient, et l'alimentation en apporte une partie. En cas de maladie cardiaque ou rénale, suis la quantité donnée par ton médecin.</p></div></div></section></div><div class="view" id="v-reglages-contenants" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Mes contenants</h2><div class="set"><label for="us">Mon bouton « J'ai bu », c'est<select id="us"></select></label><label for="gs">Taille de ma gourde<select id="gs"><option value="330">330 ml</option><option value="500">500 ml</option><option value="750">750 ml</option><option value="1000">1 litre</option></select></label><p class="soft">Ces volumes sont des estimations. Pour une valeur précise, touche + puis « Quantité exacte ».</p></div></div></section></div><div class="view" id="v-reglages-extensions" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Assiette</h2><div class="set"><label class="c"><input id="ext" type="checkbox">Afficher le côté assiette</label>
+<div class="view" id="v-reglages-rappels" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Rappels</h2><div class="set"><label for="int">Me rappeler toutes les<select id="int"></select></label><label class="c"><input id="ada" type="checkbox">Rythme adaptatif : rapprocher les rappels si je suis en retard, jusqu'à deux fois plus souvent</label><label class="c"><input id="stp" type="checkbox">Arrêter une fois l'objectif atteint</label><p class="soft" id="eff" role="status"></p></div></div></section></div><div class="view" id="v-reglages-sons" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Son et vibration</h2><div class="set"><label class="c"><input id="snd" type="checkbox">Son des rappels</label><label for="ton">Sonnerie<select id="ton"><option value="gouttes">Gouttes</option><option value="cloche">Cloche</option><option value="bulles">Bulles</option></select></label><label for="vol"><span>Volume</span><input id="vol" type="range" min="10" max="100" step="10"></label><label class="c"><input id="vib" type="checkbox">Vibrer (téléphones compatibles)</label><button class="act" id="ply">Écouter</button><p class="soft">Tu n'entends rien ? Vérifie que le téléphone n'est pas en mode silencieux et monte le volume.</p><p class="soft" id="novib" hidden>Cet appareil ne laisse pas une page web vibrer, donc Bulle ne peut pas le faire ici. C'est le cas de tous les iPhone.</p></div></div></section></div><div class="view" id="v-reglages-sommeil" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Sommeil</h2><div class="set"><div class="f"><span>Je dors, en semaine</span><div class="hrs"><input id="bd" type="time" aria-label="Coucher"><span>à</span><input id="wk" type="time" aria-label="Lever"></div></div><div class="f"><label class="c" style="min-height:0"><input id="we" type="checkbox">Autres heures le week-end</label><div class="hrs" id="wer"><input id="bd2" type="time" aria-label="Coucher vendredi et samedi"><span>à</span><input id="wk2" type="time" aria-label="Lever samedi et dimanche"></div></div><label for="qt">Dernier rappel avant le coucher<select id="qt"><option value="0">Jusqu'au coucher</option><option value="30">30 minutes avant</option><option value="60">1 heure avant</option><option value="90">1 h 30 avant</option><option value="120">2 heures avant</option></select></label><p class="soft">Aucun rappel pendant que tu dors, et le niveau de l'eau ne bouge pas. La nouvelle journée commence à ton lever.</p></div></div></section></div><div class="view" id="v-reglages-objectif" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Objectif</h2><div class="set"><label for="goal"><span>Objectif : <span id="gl"></span></span><input id="goal" type="range" min="1000" max="4000" step="100"></label><label class="c"><input id="spo" type="checkbox">Je fais du sport aujourd'hui (+500 ml)</label><label class="c"><input id="hot" type="checkbox">Il fait chaud aujourd'hui (+500 ml)</label><p class="soft">L'objectif est un repère, pas un avis médical : les besoins varient, et l'alimentation en apporte une partie. En cas de maladie cardiaque ou rénale, suis la quantité donnée par ton médecin.</p></div></div></section></div><div class="view" id="v-reglages-contenants" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Mes contenants</h2><div class="set"><label for="us">Mon bouton « J'ai bu », c'est<select id="us"></select></label><label for="gs">Taille de ma gourde<select id="gs"><option value="330">330 ml</option><option value="500">500 ml</option><option value="750">750 ml</option><option value="1000">1 litre</option></select></label><p class="soft">Ces volumes sont des estimations. Pour une valeur précise, touche + puis « Quantité exacte ».</p></div></div></section></div><div class="view" id="v-reglages-extensions" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Assiette</h2><div class="set"><label class="c"><input id="ext" type="checkbox">Afficher le côté assiette</label>
     <label for="wm">Durée de la pause avant de se resservir<select id="wm"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option></select></label>
     <label class="c"><input id="aon" type="checkbox">Me poser la question le soir</label>
-    <label for="aat">À quelle heure<input id="aat" type="time"></label><p class="soft">La question arrive si Bulle est ouverte à cette heure-là. Masquer ce côté n'efface pas ton calendrier.</p></div></div></section></div>
-<div class="view" id="v-reglages-alertes" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Notifications et calendrier</h2><div class="set"><p class="soft" id="how">Les notifications arrivent tant que Bulle est ouverte. Si le téléphone la met en veille ou si tu la fermes, elles s'arrêtent : ajoute alors les rappels à ton calendrier. Ils reviennent chaque jour, à heures fixes, jamais pendant ton sommeil. Si tu changes tes horaires, supprime les anciens avant d'ajouter les nouveaux.</p><div class="row"><button class="act" id="ins" hidden></button><button class="act" id="ntf" hidden>Autoriser les notifications</button><button class="act" id="ics" hidden>Rappels pour mon calendrier</button><button id="tst" style="background:#ffffff24">Tester un rappel</button></div></div></div></section></div><div class="view" id="v-reglages-donnees" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Mes données</h2><div class="set"><p id="sav"></p><p class="soft">Ton historique reste sur cet appareil. Il n'est envoyé nulle part, et disparaît si tu effaces les données du site.</p></div></div></section></div>
+    <label for="aat">À quelle heure<input id="aat" type="time"></label><p class="soft">La question s'affiche à cette heure-là si Bulle est ouverte, sinon à ta prochaine ouverture avant le coucher. Masquer ce côté n'efface pas ton calendrier.</p></div></div></section></div>
+<div class="view" id="v-reglages-alertes" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Notifications et calendrier</h2><div class="set"><p class="soft" id="how">Les notifications arrivent tant que Bulle est ouverte. Si le téléphone la met en veille ou si tu la fermes, elles s'arrêtent : ajoute alors les rappels à ton calendrier. Ils reviennent chaque jour, à heures fixes, jamais pendant ton sommeil. Si tu changes tes horaires, supprime les anciens avant d'ajouter les nouveaux.</p><p id="nst" role="status"></p><div class="row"><button class="act" id="ins" hidden></button><button class="act" id="ntf" hidden>Autoriser les notifications</button><button class="act" id="ics" hidden>Rappels pour mon calendrier</button><button id="tst" style="background:#ffffff24">Tester un rappel</button></div></div></div></section></div><div class="view" id="v-reglages-donnees" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Mes données</h2><div class="set"><p id="sav"></p><p class="soft">Ton historique reste sur cet appareil. Il n'est envoyé nulle part, et disparaît si tu effaces les données du site.</p></div></div></section></div>
 </main>
 <nav id="tabs" aria-label="Menu"><a href="#accueil" data-t="accueil"><svg viewBox="0 0 24 24"><path d="M3 11L12 3L21 11V21H14V15H10V21H3Z"/></svg>Accueil</a><a href="#suivi" data-t="suivi"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V4M19 20V9"/></svg>Suivi</a><button id="plus" aria-label="Ajouter une boisson"><i><svg viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></svg></i></button><a href="#aquarium" data-t="aquarium"><svg viewBox="0 0 24 24"><path d="M3 12Q9 4 16 12Q9 20 3 12ZM16 12L21 7V17Z"/><path d="M7.500 11.500v.1"/></svg>Aquarium</a><a href="#reglages" data-t="reglages"><svg viewBox="0 0 24 24"><path d="M3 7H11M17 7H21M3 17H7M13 17H21"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/></svg>Réglages</a></nav>
 <dialog id="sheet" aria-label="Ajouter"><div class="top"><div id="stabs" role="group" aria-label="Côté"><button data-s="eau">Eau</button><button data-s="assiette">Assiette</button></div><button id="shx" aria-label="Fermer">×</button></div>
@@ -259,7 +259,7 @@ const streak=()=>{let n=0,i=reached(days[key()])?0:1;while(reached(days[ymd(ago(
 const lastDrink=()=>live(days[key()]).at(-1)?.t||0;
 function gap(){
   if(!set.ada)return set.int;const left=goalOf()-sum(days[key()]);if(left<=0)return set.int;
-  return Math.max(15,Math.min(set.int,(day(key()).B-set.qt*MIN-Date.now())/MIN/Math.ceil(left/250)))}
+  return Math.max(Math.max(15,set.int/2),Math.min(set.int,(day(key()).B-set.qt*MIN-Date.now())/MIN/Math.ceil(left/250)))}
 const napping=()=>rt.nap>Date.now();
 function next(){
   if(rt.pause)return null;const now=Date.now(),k=key(),{W,B}=day(k),E=B-set.qt*MIN,T=day(k,1).W;
@@ -274,9 +274,11 @@ const due=()=>testing>Date.now()||(!rt.pause&&awake()&&rt.due&&rt.fired>lastDrin
 const MSG=["Mes branchies sèchent. Une gorgée ?","On trinque ? Moi je suis déjà dedans.","Pause eau, juste un petit verre.","Le niveau baisse, là. Tu vois ?","Glou ? Glou.","Un verre pour toi, un aquarium pour moi."];
 let msg=MSG[0],ac;
 const TON={gouttes:[[660,880,1175],.16,.7,'sine',.3],cloche:[[1047,784],.32,1,'triangle',.9],bulles:[[420,560,500,700,900],.09,.55,'sine',.14]};
-function sound(force){if(!(set.snd||force)||!ac||ac.state!=='running')return;const[fs,gp,fr,ty,ln]=TON[set.ton]||TON.gouttes;
+function sound(force){if(!(set.snd||force))return;if(force)wake();if(!ac)return;if(ac.state==='running')return play();const t=Date.now();ac.resume().then(()=>{if(Date.now()-t<2000)play()}).catch(()=>{})}
+function play(){const[fs,gp,fr,ty,ln]=TON[set.ton]||TON.gouttes;
   fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*gp;o.type=ty;o.frequency.setValueAtTime(f*fr,t);o.frequency.exponentialRampToValueAtTime(f,t+.09);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(set.vol/250,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+ln);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+ln+.02)})}
-addEventListener('pointerdown',()=>{try{ac??=new AudioContext();ac.resume()}catch{}});
+const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();return ac.state==='running'?null:ac.resume()}catch{}};
+for(const e of ['pointerup','touchend','click','keydown'])addEventListener(e,wake,{capture:true,passive:true});
 async function remind(test){
   msg=MSG[Math.floor(Math.random()*MSG.length)];
   if(test)testing=Date.now()+6000;else{rt={...rt,fired:Date.now(),due:true};keep('rt',rt)}
@@ -338,11 +340,15 @@ function waiting(){
   if(end&&!rt.rang){rt={...rt,rang:true};keep('rt',rt);sound();if(set.vib)try{navigator.vibrate?.(200)}catch{};notify('La pause est finie. Tu as encore faim ?','Pause terminée');if(document.visibilityState==='visible'&&!$('sheet').open)openSheet('assiette')}
 }
 function evening(){
-  const k=key();if(!set.ext||!set.aon||A(k)||rt.asked===k||!awake()||Date.now()<on(dOf(k),set.aat))return;
-  rt={...rt,asked:k};keep('rt',rt);sound();notify("Tu t'es resservi·e aujourd'hui ?",'Ta journée');toast("Pense à noter ton assiette d'aujourd'hui, dans Suivi.");
+  const k=key(),t=Date.now();let at=on(dOf(k),set.aat);if(at<mid(k,-1))at=on(dOf(k,1),set.aat);
+  /* à l'heure choisie, même après le coucher ; en retard, seulement si Bulle est réveillé */
+  if(!set.ext||!set.aon||A(k)||rt.asked===k||napping()||t<at||!(awake()||t-at<10*MIN))return;
+  rt={...rt,asked:k};keep('rt',rt);sound();notify("Tu t'es resservi·e aujourd'hui ?",'Ta journée');
+  if(!$('sheet').open&&document.visibilityState==='visible')openSheet('assiette');else toast("Pense à noter ton assiette d'aujourd'hui.");
 }
 
-let sig='',decN=-1;
+let sig='',decN=-1,NS='';
+const perm=s=>{NS=s;$('r-alertes').textContent=s};
 function render(){
   const k=view(),d=days[k],T=sum(d),G=k===key()?goalOf():d?.goal||goalOf(),pct=T/G,pr=pearls(),zz=!awake();
   $('tot').textContent=(live(d).some(e=>e.a)?'≈\u00a0':'')+L(T);$('tank').classList.toggle('night',zz);$('table').classList.toggle('zz',zz);document.body.classList.toggle('zz',zz);$('sub').textContent=pct>=1?'Objectif de '+L(G)+' atteint':'sur '+L(G)+', encore '+L(G-T);
@@ -355,7 +361,7 @@ function render(){
   $('kinds').innerHTML=KINDS.map(x=>`<button aria-pressed="${x===kind}">${x}</button>`).join('');
   const V=VES();$('adds').innerHTML=V.map(v=>`<button data-v="${v.id}"><svg viewBox="0 0 48 48">${v.svg}</svg>${v.n}<small>≈ ${v.ml} ml</small></button>`).join('');
   $('big').lastChild.textContent=usual().n+', environ '+usual().ml+' ml';
-  $('us').innerHTML=V.map(v=>`<option value="${v.id}">${v.n}, environ ${v.ml} ml</option>`).join('');
+  $('us').innerHTML=V.map(v=>`<option value="${v.id}">${v.n}, environ ${v.ml} ml</option>`).join('');$('us').value=usual().id;
   $('bed').lastChild.textContent=napping()?'Debout':'Dormir';$('bed').hidden=zz&&!napping();$('wer').hidden=!set.we;
   const es=live(d).reverse();$('none').hidden=!!es.length;
   $('log').replaceChildren(...es.map(e=>{const li=document.createElement('li');li.innerHTML='<b></b><input type="time" aria-label="Heure"><input type="number" min="10" max="2000" aria-label="Quantité en ml"><span>ml</span><button aria-label="Supprimer">×</button>';
@@ -373,12 +379,13 @@ function render(){
     $('shop').innerHTML=DEC.map(x=>`<div class="${pr>=x[1]?'':'no'}"><svg viewBox="${x[3]}">${x[4]}</svg>${x[0]}<small>${pr>=x[1]?'Débloqué':x[1]+(x[1]>1?' perles':' perle')}</small></div>`).join('');
     if(nw&&synced!=='boot')setTimeout(()=>toast('Nouveau décor : '+nw[0]),900)}
   for(const i of ['int','wk','bd','wk2','bd2','qt','us','gs','goal','cml','nom','ton','vol','wm','aat'])if(document.activeElement!==$(i))$(i).value=set[i];
-  for(const i of ['ada','stp','snd','we','vib','ext','aon'])$(i).checked=set[i];$('spo').checked=!!d?.sport;$('hot').checked=!!d?.heat;
-  $('gl').textContent=L(set.goal)+(G>set.goal?', soit '+L(G)+" aujourd'hui":'');
+  for(const i of ['ada','stp','snd','we','vib','ext','aon'])$(i).checked=set[i];const td=days[key()],g=goalOf();$('spo').checked=!!td?.sport;$('hot').checked=!!td?.heat;
+  for(const i of ['wm','aon'])$(i).disabled=!set.ext;$('aat').disabled=!set.ext||!set.aon;
+  $('gl').textContent=L(set.goal)+(g>set.goal?', soit '+L(g)+" aujourd'hui":'');
   document.querySelectorAll('.hud h1').forEach(h=>h.textContent=set.nom);$('prl2').textContent=pr+(pr>1?' perles':' perle');
   const sk=SKIN[set.skin]||SKIN.rose;sk.forEach((c,i)=>document.documentElement.style.setProperty('--a'+(i+1),c));
   [...$('skin').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===set.skin));
-  const R={rappels:$('int').selectedOptions[0]?.textContent,sons:set.snd?$('ton').selectedOptions[0]?.textContent:'Muet',sommeil:set.bd+' à '+set.wk,objectif:L(G),contenants:usual().n,alertes:'',donnees:'',extensions:set.ext?'Affiché':'Masqué'};
+  const R={rappels:$('int').selectedOptions[0]?.textContent,sons:set.snd?$('ton').selectedOptions[0]?.textContent:'Muet',sommeil:set.bd+' à '+set.wk+(set.we?', week-end à part':''),objectif:L(g),contenants:usual().n,alertes:NS,donnees:'Enregistrées',extensions:set.ext?'Affiché':'Masqué'};
   for(const i in R)$('r-'+i).textContent=R[i];
   tray();
 }
@@ -390,6 +397,7 @@ function tick(){
   const s=n?Math.max(0,Math.ceil((n-now)/1000)):0,far=s>=7200;
   $('cl').textContent=!n?'Rappels':far?'Prochain rappel à':'Prochain rappel dans';
   $('cd').textContent=!n?'En pause':far?hm(n):(s>=3600?Math.floor(s/3600)+':':'')+p2(Math.floor(s/60)%60)+':'+p2(s%60);
+  const e=rt.pause?'Les rappels sont en pause. Touche « Reprendre » sur l\'accueil pour les relancer.':!awake()?'Bulle dort. Prochain rappel à '+hm(n)+'.':set.stp&&reached(days[key()])?'Objectif atteint : prochain rappel demain à '+hm(n)+'.':n>=day(key(),1).W?'Plus de rappel ce soir. Le prochain sera à '+hm(n)+'.':'En ce moment : toutes les '+Math.round(gap())+' minutes. Prochain rappel à '+hm(n)+'.';if($('eff').textContent!==e)$('eff').textContent=e;
   $('pau').lastChild.textContent=rt.pause?'Reprendre':'Pause';$('snz').hidden=rt.pause||!awake()||(set.stp&&reached(days[key()]));if(!$('late').hidden)late();
   document.title=due()?set.nom+' a soif !':TITLE;
 }
@@ -464,16 +472,22 @@ $('skin').onclick=e=>{if(e.target.dataset.s)ch({skin:e.target.dataset.s})};
 $('aat').onchange=e=>{if(e.target.value)ch({aat:e.target.value});else e.target.value=set.aat};
 $('ton').onchange=e=>{ch({ton:e.target.value});sound(true)};$('vol').onchange=e=>{ch({vol:+e.target.value});sound(true)};$('ply').onclick=()=>sound(true);
 $('bed').onclick=()=>{const k=key();rt=napping()?{...rt,nap:0,fired:Date.now(),due:false}:{...rt,nap:day(k,Date.now()<day(k).W?0:1).W,due:false,snooze:0};testing=0;keep('rt',rt);render();if(napping())toast('Bonne nuit. Aucun rappel avant '+hm(rt.nap)+'.')};
-const ch=o=>{set={...set,...o,u:Date.now()};if('goal'in o&&days[key()])setDay(()=>{});save('set')};
+/* Un nouveau rythme repart de maintenant ; de nouvelles heures déplacent un sommeil déjà commencé */
+const restart=()=>{rt={...rt,fired:Date.now(),due:false,snooze:0};keep('rt',rt)};
+const renap=()=>{if(napping()){const k=key();rt={...rt,nap:day(k,Date.now()<day(k).W?0:1).W};keep('rt',rt)}};
+const ch=o=>{set={...set,...o,u:Date.now()};if('goal'in o&&days[key()])setDay(()=>{});if('wk'in o||'wk2'in o||'we'in o)renap();if('aat'in o||o.aon){rt={...rt,asked:''};keep('rt',rt)}save('set')};
 $('cus').onsubmit=e=>{e.preventDefault();const v=Math.round(+$('cml').value);if(v>=10&&v<=2000){if(v!==set.cml)ch({cml:v});add(v,0)}};
-$('int').onchange=e=>ch({int:+e.target.value});$('goal').oninput=e=>$('gl').textContent=L(+e.target.value);$('goal').onchange=e=>ch({goal:+e.target.value});
+$('int').onchange=e=>{restart();ch({int:+e.target.value})};$('goal').oninput=e=>$('gl').textContent=L(+e.target.value);$('goal').onchange=e=>ch({goal:+e.target.value});
 for(const i of ['wk','bd','wk2','bd2'])$(i).onchange=e=>{const v=e.target.value,o=i.startsWith('wk')?i.replace('wk','bd'):i.replace('bd','wk');if(v&&v!==set[o])ch({[i]:v});else e.target.value=set[i]};
 for(const i of ['qt','gs','wm'])$(i).onchange=e=>ch({[i]:+e.target.value});$('us').onchange=e=>ch({us:e.target.value});
-for(const i of ['ada','stp','snd','we','vib','ext','aon'])$(i).onchange=e=>{ch({[i]:e.target.checked});if(i==='ext')setSide(side)};
+for(const i of ['ada','stp','snd','we','vib','ext','aon'])$(i).onchange=e=>{const v=e.target.checked;if(i==='ada')restart();ch({[i]:v});if(i==='snd'&&v)sound(true);if(i==='vib'&&v)try{navigator.vibrate([80,60,80])}catch{};if(i==='ext'){if(!v&&rt.wait)stopWait();setSide(side)}};
 $('spo').onchange=e=>setDay(d=>d.sport=e.target.checked);$('hot').onchange=e=>setDay(d=>d.heat=e.target.checked);
 const snooze=()=>{testing=0;rt={...rt,due:false,snooze:Date.now()+10*MIN};keep('rt',rt);render()};
 const pause=()=>{rt={...rt,pause:!rt.pause,fired:Date.now(),due:false,snooze:0};keep('rt',rt);render();tray()};
-$('snz').onclick=snooze;$('pau').onclick=pause;$('tst').onclick=()=>{remind(true);location.hash='accueil'};
+$('snz').onclick=snooze;$('pau').onclick=pause;$('tst').onclick=async()=>{remind(true);location.hash='accueil';
+  let p='';try{p=desk?.notification?await desk.permissions.state('notifications'):''}catch{}
+  toast((set.snd?'Son joué. ':'Son coupé. ')+(p==='granted'?'Notification envoyée.':p==='denied'?'Notifications refusées.':p?'Notifications à autoriser.':'Pas de notification possible ici.'))};
+if(!navigator.vibrate){$('vib').parentElement.hidden=true;$('novib').hidden=false}
 $('axo').onclick=()=>fun(8);
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,select,a,dialog')){e.preventDefault();add(usual().ml)}});
 
@@ -499,7 +513,7 @@ async function setup(){
   use('desktop').then(async d=>{if(!d)return;
     if(d.notification){desk=d;d.app.dock.setIcon(icon(256)).catch(()=>{});
       $('how').textContent="Bulle envoie des notifications tant que l'application tourne. Tu peux aussi noter un verre depuis la barre de menus.";
-      const upd=async()=>{const s=await d.permissions.state().catch(()=>({}));const w=['notifications','menu-bar'].filter(p=>s[p]!=='granted');$('ntf').hidden=!w.length;$('ntf').onclick=async()=>{try{await(w.some(p=>s[p]==='prompt')?d.permissions.request(['notifications','menu-bar']):d.permissions.manage())}catch{toast("L'autorisation n'a pas pu être demandée. Réessaie dans un instant.")}upd()};tray()};upd();
+      const upd=async()=>{const s=await d.permissions.state().catch(()=>({}));const w=['notifications','menu-bar'].filter(p=>s[p]!=='granted');$('ntf').hidden=!w.length;perm(s.notifications==='granted'?'Autorisées':'À autoriser');$('ntf').onclick=async()=>{try{await(w.some(p=>s[p]==='prompt')?d.permissions.request(['notifications','menu-bar']):d.permissions.manage())}catch{toast("L'autorisation n'a pas pu être demandée. Réessaie dans un instant.")}upd()};tray()};upd();
     }else{const show=s=>{if(s==='opened'||s==='cancelled')return;const op=s==='installed'&&d.install.open;$('ins').hidden=!(op||s==='available');$('ins').textContent=op?"Ouvrir l'application":'Installer sur mon ordinateur';$('ins').onclick=()=>d.install[op?'open':'request']().then(show,()=>toast("L'installation n'a pas abouti."))};
       show(await d.install?.state().catch(()=>''))}});
   status('Données gardées sur cet appareil.');
@@ -516,13 +530,17 @@ async function setup(){
   },()=>status('Synchronisation indisponible : les données restent sur cet appareil.'));
 }
 /* Version installable, hors de Claude */
-const LOCAL={downloads:{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}}};
+const LOCAL={downloads:{save:async({filename,data})=>{
+  /* App installée sur iPhone : le téléchargement direct n'y est pas fiable, on passe par la feuille de partage */
+  if(navigator.standalone){const f=new File([data],filename,{type:'text/calendar'});if(navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')throw{code:'declined'}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}}};
 const reg='serviceWorker'in navigator?navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).catch(()=>null):Promise.resolve(null);
 if('Notification'in window){
   desk={local:true,permissions:{state:async()=>Notification.permission},notification:{show:async({body,title})=>{const w=await reg;if(w)await w.showNotification(title||set.nom+' a soif',{body,icon:'icon-192.png',tag:title||'eau',renotify:true})}}};
-  const upd=()=>$('ntf').hidden=Notification.permission!=='default';upd();
+  const upd=()=>{const s=Notification.permission;$('ntf').hidden=s!=='default';perm({granted:'Autorisées',denied:'Refusées'}[s]||'À autoriser');$('nst').textContent={granted:'Les notifications sont autorisées.',denied:"Les notifications sont refusées. Pour les rétablir, ouvre les réglages du téléphone, puis Notifications, puis Bulle (ou les réglages du site dans ton navigateur)."}[s]||''};upd();document.addEventListener('visibilitychange',upd);
   $('ntf').onclick=async()=>{await Notification.requestPermission();upd();toast(Notification.permission==='granted'?'Notifications autorisées.':'Notifications refusées. Tu peux les autoriser dans les réglages du navigateur.')};
 }
+else{perm('À installer');$('nst').textContent="Sur iPhone, les notifications marchent seulement quand Bulle est installée : dans Safari, touche Partager, puis « Sur l'écran d'accueil », et ouvre Bulle depuis son icône."}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('ins').textContent='Installer Bulle';$('ins').hidden=false;$('ins').onclick=async()=>{await e.prompt();$('ins').hidden=true}});
 addEventListener('appinstalled',()=>$('ins').hidden=true);
 navigator.storage?.persist?.().catch(()=>{});
