@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>Bulle, rappel d'eau</title>
-<meta name="claude:search" content="Application de rappel pour boire de l'eau, en français. Bulle, un axolotl rose, vit dans un aquarium qui se remplit à chaque verre noté. L'application a cinq onglets en bas, comme TikTok : accueil plein écran, suivi, ajout, aquarium et réglages. On note à la louche, en touchant un verre ou une gourde. On règle l'intervalle des rappels, le coucher, le lever et l'objectif, on suit sa série, ses défis et sa semaine, et une extension note les jours sans se resservir à table, avec calendrier et minuteur de pause, et on débloque des décors. Water reminder, hydration tracker, habit tracker, Tamagotchi.">
+<title>Bulle, eau et assiette</title>
+<meta name="claude:search" content="Application de rappel pour boire de l'eau, en français. Bulle, un axolotl rose, vit dans un aquarium qui se remplit à chaque verre noté. L'application a deux côtés, Eau et Assiette, entre lesquels on glisse sur l'accueil, et cinq onglets en bas, comme TikTok : accueil plein écran, suivi, ajout, aquarium et réglages. On note à la louche, en touchant un verre ou une gourde. On règle l'intervalle des rappels, le coucher, le lever et l'objectif, on suit sa série, ses défis et sa semaine, et une extension note les jours sans se resservir à table, avec calendrier et minuteur de pause, et on débloque des décors. Water reminder, hydration tracker, habit tracker, Tamagotchi.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
@@ -20,14 +20,14 @@ button{cursor:pointer;border:0;border-radius:14px;padding:8px 16px;font-weight:8
 input,select{font-size:16px;font-weight:700;border:0;border-radius:12px;padding:8px 12px;background:#f2fdfd;color:#06363f;color-scheme:light}
 
 #tank{position:relative;height:100%;min-height:500px;overflow:hidden;background:linear-gradient(var(--wall),var(--wall2));color:var(--wink)}
-#hud{position:relative;z-index:5;padding-top:22px;display:flex;justify-content:space-between;gap:20px;align-items:start}
-#hud h1{font-size:20px;margin-bottom:8px}
-#tot{font-size:clamp(46px,9vw,76px);white-space:nowrap}
-#hud .r{text-align:right;white-space:nowrap}#cd{font-size:clamp(30px,6vw,48px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud{position:relative;z-index:5;padding-top:62px;display:flex;justify-content:space-between;gap:20px;align-items:start}
+.hud h1{font-size:20px;margin-bottom:8px}
+#tot,#pt{font-size:clamp(46px,9vw,76px);white-space:nowrap}
+.hud .r{text-align:right;white-space:nowrap}#cd,#pr2{font-size:clamp(30px,6vw,48px);font-variant-numeric:tabular-nums;white-space:nowrap}
 #water{position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(#35c3c6,#0b8b9b 55%,#08707f);transition:height 1.4s cubic-bezier(.3,1.3,.5,1)}
 .wave{position:absolute;bottom:calc(100% - 1px);left:0;width:200%;height:20px;fill:#35c3c6;animation:w 7s linear infinite}
 .night#tank{--wall:#1d1140;--wall2:#3a2263;--wink:#efe6ff}
-.night#tank:before{content:"";position:absolute;left:42%;top:160px;width:54px;height:54px;border-radius:50%;box-shadow:14px 10px 0 0 #ffe9a8;transform:translateX(-50%)}
+.night#tank:before{content:"";position:absolute;left:42%;top:196px;width:54px;height:54px;border-radius:50%;box-shadow:14px 10px 0 0 #ffe9a8;transform:translateX(-50%)}
 .night #water{filter:brightness(.62)}
 .ray{position:absolute;top:0;height:100%;width:16%;background:linear-gradient(#ffffff38,#fff0);transform:skewX(-14deg)}
 @keyframes w{to{transform:translateX(-50%)}}
@@ -35,24 +35,24 @@ input,select{font-size:16px;font-weight:700;border:0;border-radius:12px;padding:
 #floor{position:absolute;bottom:88px;left:0;width:100%;height:74px;fill:var(--sand)}
 #decor svg{position:absolute;overflow:visible}
 #axo{position:absolute;left:50%;bottom:122px;width:clamp(230px,40vw,310px);margin-left:calc(clamp(230px,40vw,310px)/-2);padding:0;background:none;z-index:3;border-radius:50%;animation:f 5s ease-in-out infinite}
-#axo svg{display:block;width:100%;overflow:visible}
+.axo svg{display:block;width:100%;overflow:visible}
 @keyframes f{50%{transform:translateY(-12px)}}
 #axo.hop{animation:hop .7s}@keyframes hop{40%{transform:translateY(-60px) rotate(-7deg)}}
 .g{animation:g 3s ease-in-out infinite;transform-origin:150px 100px}@keyframes g{50%{transform:scale(1.05,1.02)}}
-#axo [data-m]{display:none}
-#axo[data-mood=ok] .ok,#axo[data-mood=soif] .soif,#axo[data-mood=dodo] .dodo,#axo[data-mood=fete] .fete{display:block}
-#say{position:absolute;z-index:4;left:50%;bottom:calc(122px + clamp(190px,33vw,256px));transform:translateX(-50%);background:#fff;color:#3b1230;border-radius:20px;padding:10px 18px;font-weight:800;width:max-content;max-width:min(340px,100vw - 170px);text-align:center;line-height:1.3}
-#say:after{content:"";position:absolute;top:99%;left:50%;border:9px solid transparent;border-top-color:#fff;margin-left:-9px}
+.axo [data-m]{display:none}
+.axo[data-mood=ok] .ok,.axo[data-mood=soif] .soif,.axo[data-mood=dodo] .dodo,.axo[data-mood=fete] .fete{display:block}
+.say{position:absolute;z-index:4;left:50%;bottom:calc(122px + clamp(190px,33vw,256px));transform:translateX(-50%);background:#fff;color:#3b1230;border-radius:20px;padding:10px 18px;font-weight:800;width:max-content;max-width:min(340px,100vw - 170px);text-align:center;line-height:1.3}
+.say:after{content:"";position:absolute;top:99%;left:50%;border:9px solid transparent;border-top-color:#fff;margin-left:-9px}
 .bub{position:absolute;bottom:150px;border-radius:50%;border:2px solid #ffffffb0;background:#ffffff30;animation:b 2.4s ease-in forwards;z-index:4}
 @keyframes b{to{transform:translateY(-360px);opacity:0}}
 
 #kinds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 #kinds button{border-radius:99px;font-size:15px}#kinds [aria-pressed=true]{background:var(--sink);color:var(--sand)}
-#big{position:absolute;z-index:5;bottom:14px;left:50%;transform:translateX(-50%);width:min(560px,100% - 32px);background:var(--sun);color:var(--sink);border-radius:22px;padding:10px;min-height:72px;line-height:1.2;font-weight:700}#big b{display:block;font:600 30px/1.1 Fredoka,sans-serif}
+.big{position:absolute;z-index:5;bottom:14px;left:50%;transform:translateX(-50%);width:min(560px,100% - 32px);background:var(--sun);color:var(--sink);border-radius:22px;padding:10px;min-height:72px;line-height:1.2;font-weight:700}.big b{display:block;font:600 30px/1.1 Fredoka,sans-serif}
 #adds{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
 #adds button{background:#fff3da;border-radius:20px;padding:10px 4px;line-height:1.2;font-size:15px}
 #adds svg{display:block;height:48px;margin:0 auto 6px}#adds small{display:block;font-size:14px;font-weight:700}
-#adds button:hover{background:#fff}#adds button:active{transform:scale(.97)}#big:active{filter:brightness(.94)}
+#adds button:hover{background:#fff}#adds button:active{transform:scale(.97)}.big:active{filter:brightness(.94)}
 #more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#more button,#late button,#cus button{background:#43260c1c;font-size:15px}#more [aria-expanded=true]{background:var(--sink);color:var(--sand)}
 #late,#cus{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}#late p{flex-basis:100%}#late button,#cus button{background:var(--sink);color:#fff}#cus input{width:96px}
 section{padding-block:clamp(34px,5vw,60px)}
@@ -82,12 +82,12 @@ section{padding-block:clamp(34px,5vw,60px)}
 #toast{position:fixed;z-index:9;bottom:164px;left:50%;transform:translateX(-50%);background:#2b0f26;color:#fff;border-radius:18px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:8px;width:max-content;max-width:94vw;min-height:52px;font-weight:700}
 #toast button{color:var(--sun)}[hidden]{display:none!important}
 html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}
-main{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}.view{min-height:100%}#v-accueil{height:100%}
+main{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}.view{min-height:100%}#v-accueil{height:100%;min-height:500px}
 .nar{max-width:680px}h3{font-size:24px;margin-top:34px}
-#rail{position:absolute;z-index:6;top:128px;right:max(2px,4vw - 14px,54vw - 584px);display:grid;gap:4px}
-#rail button{display:grid;justify-items:center;gap:3px;padding:2px;width:76px;font-size:13px;color:var(--wink)}
-#rail svg{width:46px;height:46px;padding:11px;border-radius:50%;background:var(--wink);stroke:var(--wall2)}
-#rail svg,#tabs svg{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rail{position:absolute;z-index:6;top:164px;right:max(2px,4vw - 14px,54vw - 584px);display:grid;gap:4px}
+.rail button{display:grid;justify-items:center;gap:3px;padding:2px;width:76px;font-size:13px;color:var(--wink)}
+.rail svg{width:46px;height:46px;padding:11px;border-radius:50%;background:var(--wink);stroke:var(--wall2)}
+.rail svg,#tabs svg{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #tabs{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;height:calc(66px + env(safe-area-inset-bottom,0px));padding:0 max(4px,calc(50vw - 320px)) env(safe-area-inset-bottom,0px);background:#032b33}
 #tabs a{display:grid;justify-items:center;gap:2px;padding:8px 0;color:#a9cdd2;text-decoration:none;font-size:13px;font-weight:700;border-radius:12px}
 #tabs a svg{width:26px;height:26px;stroke:currentColor}#tabs a[aria-current]{color:#fff}#tabs a[aria-current] svg{stroke:var(--sun)}
@@ -112,24 +112,39 @@ dialog::backdrop{background:#021a20b0}dialog[open]{animation:up .25s ease-out}@k
 #cal .s1,.k1:before{background:#0b6f7c;color:#fff}#cal .s2,.k2:before{background:#e9a24a}#cal .s3,.k3:before{background:#ff9db4}
 #cal .s1:after{content:" ✓"}#cal .s3:after{content:" ★"}
 .key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-weight:700;font-size:15px}.key span:before{content:"";display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:8px;vertical-align:-2px}
+#v-accueil{position:relative}#pager{height:100%;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#pager::-webkit-scrollbar{display:none}
+.pane{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+#hseg{position:absolute;z-index:8;top:0;left:0;right:0;padding-top:4px;pointer-events:none;color:var(--wink)}#hseg a{pointer-events:auto}
+#table{--w:light-dark(#ffd76a,#4b3413);--ti:light-dark(#43260c,#fff0cf);position:relative;height:100%;min-height:500px;overflow:hidden;background:var(--w);color:var(--ti)}
+#table.zz{--w:#2c1d3f;--ti:#fbe9ff}.side2 #hseg{color:light-dark(#43260c,#fff0cf)}.side2.zz #hseg{color:#fbe9ff}.zz:not(.side2) #hseg{color:#efe6ff}
+.wood{position:absolute;inset:auto 0 168px;height:38%;background:repeating-linear-gradient(90deg,#0000 0 56px,#00000012 56px 60px);border-top:10px solid #00000014}
+.cloth{position:absolute;inset:auto 0 0;height:170px;background:#d9573c;border-top:12px solid #ee7357;z-index:2}.zz .cloth{background:#8a3340;border-color:#a8485a}
+#axo2{position:absolute;z-index:1;left:50%;bottom:112px;width:clamp(230px,40vw,300px);transform:translateX(-50%)}#table .say{bottom:calc(122px + clamp(182px,32vw,240px))}
+#dish{position:absolute;z-index:3;left:50%;bottom:94px;transform:translateX(-50%);width:292px;height:74px;border-radius:50%;background:#fffaf0;box-shadow:0 7px 0 #a83a24,inset 0 0 0 9px #f3e6cd;display:flex;justify-content:center;align-items:center;gap:4px}
+#dish i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 13px Nunito,sans-serif;background:#eadfc8;color:#43260c}#dish .s1{background:#0b6f7c;color:#fff}#dish .s2{background:#e9a24a}#dish .s3{background:#ff9db4}#dish .now{box-shadow:0 0 0 3px #43260c}
+#table .rail button{color:var(--ti)}#table .rail svg{background:var(--ti);stroke:var(--w)}#table .rail [aria-pressed=true] svg{background:#0b6f7c;stroke:#fff}.rail :disabled{opacity:.45}
+#big2{background:#fff3da}#big2[aria-pressed=true]{background:#0b6f7c;color:#fff}
+#stabs{display:flex;gap:6px}#stabs button{font:600 22px Fredoka,sans-serif;width:auto;padding:4px 14px;border-radius:99px}#stabs [aria-pressed=true]{background:var(--sink);color:var(--sand)}.noext #stabs [data-s=assiette]{display:none}
+.sq{font-size:22px;margin-top:6px}#menu h3{font-size:20px;margin:26px 0 0;color:var(--sun)}
+.noext #pp{display:none}.noext .hud{padding-top:22px}.noext .rail{top:128px}
 .noext .seg{display:none}.noext .seg+section{padding-top:clamp(34px,5vw,60px)}
-@media(max-height:640px){.night#tank:before{display:none}#rail{top:108px;gap:0}#rail svg{width:38px;height:38px;padding:9px}}
 @media(max-width:760px){#shop{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}#adds{gap:6px}#adds button{font-size:13px;border-radius:16px}#adds small{font-size:13px}#log li{grid-template-columns:48px 1fr 84px 22px 44px;gap:6px}#log input{padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bub{display:none}}
+@media(max-height:640px){.night#tank:before{display:none}#axo,#axo2{width:190px}#axo{margin-left:-95px}#tank .say,#table .say{bottom:276px;font-size:15px;line-height:1.25}#table .say{bottom:268px}.rail{top:144px;gap:0}.rail svg{width:38px;height:38px;padding:9px}}
 </style></head><body>
 <main id="main">
-<div class="view" id="v-accueil"><div id="tank">
+<div class="view" id="v-accueil"><nav class="seg" id="hseg" aria-label="Côté"><a href="#accueil">Eau</a><a href="#accueil-assiette">Assiette</a></nav><div id="pager"><div class="pane"><div id="tank">
   <div id="water"><svg class="wave" viewBox="0 0 800 20" preserveAspectRatio="none"><path d="M0 10Q50 -6 100 10T200 10T300 10T400 10T500 10T600 10T700 10T800 10V20H0Z"/></svg><span class="ray" style="left:14%"></span><span class="ray" style="left:62%;width:9%"></span><span class="ray" style="left:78%"></span></div>
   <svg id="floor" viewBox="0 0 1000 74" preserveAspectRatio="none"><path d="M0 34Q160 0 330 26T690 22T1000 30V74H0Z"/></svg>
   <div id="decor" aria-hidden="true"></div>
   <div id="sandb"></div>
-  <div class="in" id="hud">
+  <div class="in hud" id="hud">
     <div><h1>Bulle</h1><div id="tot" class="num"></div><p id="sub"></p></div>
     <div class="r"><p id="cl">Prochain rappel</p><div id="cd" class="num"></div></div>
   </div>
-  <div id="rail"><button id="snz"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M4 4L2 6M20 4l2 2"/></svg><span>+10 min</span></button><button id="pau"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span></span></button><button id="bed"><svg viewBox="0 0 24 24"><path d="M20 14A8.500 8.500 0 1 1 10 4A7 7 0 0 0 20 14Z"/></svg><span></span></button></div>
-  <p id="say" role="status"></p>
-  <button id="axo" aria-label="Caresser ton axolotl" data-mood="ok"><svg viewBox="0 0 300 230">
+  <div class="rail" id="rail"><button id="snz"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M4 4L2 6M20 4l2 2"/></svg><span>+10 min</span></button><button id="pau"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span></span></button><button id="bed"><svg viewBox="0 0 24 24"><path d="M20 14A8.500 8.500 0 1 1 10 4A7 7 0 0 0 20 14Z"/></svg><span></span></button></div>
+  <p class="say" id="say" role="status"></p>
+  <button class="axo" id="axo" aria-label="Caresser ton axolotl" data-mood="ok"><svg viewBox="0 0 300 230">
     <path d="M196 176Q268 190 272 128Q292 188 246 212Q214 224 180 208Z" fill="var(--a2)"/>
     <g class="g" fill="none" stroke="var(--a4)" stroke-width="13" stroke-linecap="round"><path d="M74 78Q42 62 34 28M62 100Q28 98 8 72M66 122Q34 134 12 122M226 78Q258 62 266 28M238 100Q272 98 292 72M234 122Q266 134 288 122"/><path stroke="var(--a5)" stroke-width="5" d="M70 74Q46 58 38 34M58 97Q30 92 14 75M62 122Q36 130 18 121M230 74Q254 58 262 34M242 97Q270 92 286 75M238 122Q264 130 282 121"/></g>
     <ellipse cx="150" cy="182" rx="62" ry="40" fill="var(--a1)"/><ellipse cx="150" cy="190" rx="38" ry="28" fill="var(--a6)"/>
@@ -144,8 +159,14 @@ dialog::backdrop{background:#021a20b0}dialog[open]{animation:up .25s ease-out}@k
     <g data-m class="fete"><path d="M112 46L122 6L142 28L152 -4L164 28L184 6L190 46Q150 32 112 46Z" fill="#ffd83d"/></g>
     <text data-m class="dodo" x="232" y="34" font-family="Fredoka" font-size="34" fill="#fff" stroke="#3b1230" stroke-width="2">Zz</text>
   </svg></button>
-  <button id="big"><b>J'ai bu</b><span></span></button>
-</div></div>
+  <button class="big" id="big"><b>J'ai bu</b><span></span></button>
+</div></div><div class="pane" id="pp"><div id="table"><div class="wood"></div>
+  <div class="axo" id="axo2" data-mood="ok" aria-hidden="true"></div>
+  <div class="cloth"></div><div id="dish" role="img"></div>
+  <div class="in hud"><div><h1 class="nm"></h1><div id="pt" class="num"></div><p>sans se resservir</p></div><div class="r"><p>Record</p><div id="pr2" class="num"></div></div></div>
+  <div class="rail"><button id="rw"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Pause faim</span></button><button data-a="2"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg><span>Resservi·e</span></button><button data-a="3"><svg viewBox="0 0 24 24"><path d="M12 3l2.700 5.800 6.300.800-4.600 4.300 1.200 6.200-5.600-3.100-5.600 3.100 1.200-6.200L3 9.600l6.300-.800Z"/></svg><span>Jour libre</span></button></div>
+  <p class="say" id="say2" role="status"></p>
+  <button class="big" id="big2" data-a="1"><b></b><span></span></button></div></div></div></div>
 <div class="view" id="v-suivi" hidden><nav class="seg" aria-label="Suivi"><a href="#suivi" aria-current=page>Eau</a><a href="#suivi-assiette">Assiette</a></nav><section><div class="in two">
   <div><h2>Aujourd'hui</h2><p id="none" class="soft">Rien pour l'instant. Touche + pour ajouter ta première boisson.</p><ul id="log"></ul></div>
   <div><h2>Défi du jour</h2><p id="ch" class="num" style="font-size:26px;margin-top:16px;color:var(--sun);line-height:1.2"></p><p id="chs" style="margin-top:8px"></p>
@@ -158,29 +179,29 @@ dialog::backdrop{background:#021a20b0}dialog[open]{animation:up .25s ease-out}@k
     <div id="plate"><svg viewBox="0 0 320 240" aria-hidden="true"><circle cx="160" cy="126" r="108" fill="#dba55a"/><circle cx="160" cy="118" r="108" fill="#fffaf0"/><circle cx="160" cy="118" r="76" fill="#f3e6cd"/><circle cx="160" cy="121" r="73" fill="#fffaf0"/><path transform="translate(-10 0)" d="M26 30V74Q26 88 36 88V206M16 30V72Q16 88 36 88Q56 88 56 72V30M36 30V74M46 30V74" fill="none" stroke="#43260c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M288 206V30Q306 52 304 122H288" fill="#43260c" stroke="#43260c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b id="as"></b><span id="asl"></span></p></div>
     <p class="nums"><span>Record <b id="ar"></b></span><span>Ce mois-ci <b id="am"></b></span></p></div>
   <div><div id="ask"><h3 id="aq"></h3><div class="ans" role="group" aria-labelledby="aq"><button data-a="1">Non, une assiette m'a suffi</button><button data-a="2">Oui, je me suis resservi·e</button><button data-a="3">C'est mon jour libre</button></div><p id="ah"></p></div>
-    <div id="wait"><h3 id="wt"></h3><p id="wp"></p><div id="wc" class="num" role="timer" hidden></div><div class="row"><button class="dk" id="w1"></button><button id="w2"></button></div></div></div>
+</div>
   </div><div class="in"><div class="calh"><button id="mp" aria-label="Mois précédent">‹</button><h3 id="ml"></h3><button id="mn" aria-label="Mois suivant">›</button></div><div id="cal"></div>
   <p class="key"><span class="k1">Sans se resservir</span><span class="k2">Resservi·e</span><span class="k3">Jour libre</span></p>
   <p class="soft">Un jour oublié ? Touche-le pour le changer. Le jour libre, un par semaine, ne casse pas ta série.</p>
-  <p class="soft">Le but est d'écouter ta faim, pas de te priver : si tu as encore faim, mange. Si compter devient pesant, désactive cette page dans Réglages, Extensions, et parles-en à un professionnel de santé.</p></div></section></div>
+  <p class="soft">Le but est d'écouter ta faim, pas de te priver : si tu as encore faim, mange. Si compter devient pesant, masque ce côté dans Réglages, Assiette, et parles-en à un professionnel de santé.</p></div></section></div>
 <div class="view pinkb" id="v-aquarium" hidden><section><div class="in"><h2>Mon aquarium</h2>
   <div class="me"><label for="nom">Nom de ton axolotl<input id="nom" maxlength="16" autocomplete="off"></label><div class="f"><span>Couleur</span><div id="skin" role="group" aria-label="Couleur"></div></div></div>
   <h3>Décors</h3><p style="margin-top:8px">Une perle par objectif atteint, une par défi réussi. Tu as <b id="prl2"></b>.</p><div id="shop"></div></div></section></div>
-<div class="view" id="v-reglages" hidden><section><div class="in nar"><h2>Réglages</h2><nav id="menu" aria-label="Réglages"><a href="#reglages-rappels"><b>Rappels</b><span id="r-rappels"></span></a><a href="#reglages-sons"><b>Son et vibration</b><span id="r-sons"></span></a><a href="#reglages-sommeil"><b>Sommeil</b><span id="r-sommeil"></span></a><a href="#reglages-objectif"><b>Objectif</b><span id="r-objectif"></span></a><a href="#reglages-contenants"><b>Mes contenants</b><span id="r-contenants"></span></a><a href="#reglages-extensions"><b>Extensions</b><span id="r-extensions"></span></a><a href="#reglages-alertes"><b>Notifications et calendrier</b><span id="r-alertes"></span></a><a href="#reglages-donnees"><b>Mes données</b><span id="r-donnees"></span></a></nav></div></section></div>
-<div class="view" id="v-reglages-rappels" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Rappels</h2><div class="set"><label for="int">Me rappeler toutes les<select id="int"></select></label><label class="c"><input id="ada" type="checkbox">Rythme adaptatif : accélérer si je suis en retard</label><label class="c"><input id="stp" type="checkbox">Arrêter une fois l'objectif atteint</label></div></div></section></div><div class="view" id="v-reglages-sons" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Son et vibration</h2><div class="set"><label class="c"><input id="snd" type="checkbox">Son des rappels</label><label for="ton">Sonnerie<select id="ton"><option value="gouttes">Gouttes</option><option value="cloche">Cloche</option><option value="bulles">Bulles</option></select></label><label for="vol"><span>Volume</span><input id="vol" type="range" min="10" max="100" step="10"></label><label class="c"><input id="vib" type="checkbox">Vibrer (téléphones compatibles)</label><button class="act" id="ply">Écouter</button></div></div></section></div><div class="view" id="v-reglages-sommeil" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Sommeil</h2><div class="set"><div class="f"><span>Je dors, en semaine</span><div class="hrs"><input id="bd" type="time" aria-label="Coucher"><span>à</span><input id="wk" type="time" aria-label="Lever"></div></div><div class="f"><label class="c" style="min-height:0"><input id="we" type="checkbox">Autres heures le week-end</label><div class="hrs" id="wer"><input id="bd2" type="time" aria-label="Coucher vendredi et samedi"><span>à</span><input id="wk2" type="time" aria-label="Lever samedi et dimanche"></div></div><label for="qt">Dernier rappel avant le coucher<select id="qt"><option value="0">Jusqu'au coucher</option><option value="30">30 minutes avant</option><option value="60">1 heure avant</option><option value="90">1 h 30 avant</option><option value="120">2 heures avant</option></select></label><p class="soft">Aucun rappel pendant que tu dors, et le niveau de l'eau ne bouge pas. La nouvelle journée commence à ton lever.</p></div></div></section></div><div class="view" id="v-reglages-objectif" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Objectif</h2><div class="set"><label for="goal"><span>Objectif : <span id="gl"></span></span><input id="goal" type="range" min="1000" max="4000" step="100"></label><label class="c"><input id="spo" type="checkbox">Je fais du sport aujourd'hui (+500 ml)</label><label class="c"><input id="hot" type="checkbox">Il fait chaud aujourd'hui (+500 ml)</label><p class="soft">L'objectif est un repère, pas un avis médical : les besoins varient, et l'alimentation en apporte une partie. En cas de maladie cardiaque ou rénale, suis la quantité donnée par ton médecin.</p></div></div></section></div><div class="view" id="v-reglages-contenants" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Mes contenants</h2><div class="set"><label for="us">Mon bouton « J'ai bu », c'est<select id="us"></select></label><label for="gs">Taille de ma gourde<select id="gs"><option value="330">330 ml</option><option value="500">500 ml</option><option value="750">750 ml</option><option value="1000">1 litre</option></select></label><p class="soft">Ces volumes sont des estimations. Pour une valeur précise, touche + puis « Quantité exacte ».</p></div></div></section></div><div class="view" id="v-reglages-extensions" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Extensions</h2><div class="set"><label class="c"><input id="ext" type="checkbox">Jour sans se resservir</label>
+<div class="view" id="v-reglages" hidden><section><div class="in nar"><h2>Réglages</h2><nav id="menu" aria-label="Réglages"><h3>Eau</h3><a href="#reglages-rappels"><b>Rappels</b><span id="r-rappels"></span></a><a href="#reglages-objectif"><b>Objectif</b><span id="r-objectif"></span></a><a href="#reglages-contenants"><b>Mes contenants</b><span id="r-contenants"></span></a><h3>Assiette</h3><a href="#reglages-extensions"><b>Suivi de l'assiette</b><span id="r-extensions"></span></a><h3>Général</h3><a href="#reglages-sommeil"><b>Sommeil</b><span id="r-sommeil"></span></a><a href="#reglages-sons"><b>Son et vibration</b><span id="r-sons"></span></a><a href="#reglages-alertes"><b>Notifications et calendrier</b><span id="r-alertes"></span></a><a href="#reglages-donnees"><b>Mes données</b><span id="r-donnees"></span></a></nav></div></section></div>
+<div class="view" id="v-reglages-rappels" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Rappels</h2><div class="set"><label for="int">Me rappeler toutes les<select id="int"></select></label><label class="c"><input id="ada" type="checkbox">Rythme adaptatif : accélérer si je suis en retard</label><label class="c"><input id="stp" type="checkbox">Arrêter une fois l'objectif atteint</label></div></div></section></div><div class="view" id="v-reglages-sons" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Son et vibration</h2><div class="set"><label class="c"><input id="snd" type="checkbox">Son des rappels</label><label for="ton">Sonnerie<select id="ton"><option value="gouttes">Gouttes</option><option value="cloche">Cloche</option><option value="bulles">Bulles</option></select></label><label for="vol"><span>Volume</span><input id="vol" type="range" min="10" max="100" step="10"></label><label class="c"><input id="vib" type="checkbox">Vibrer (téléphones compatibles)</label><button class="act" id="ply">Écouter</button></div></div></section></div><div class="view" id="v-reglages-sommeil" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Sommeil</h2><div class="set"><div class="f"><span>Je dors, en semaine</span><div class="hrs"><input id="bd" type="time" aria-label="Coucher"><span>à</span><input id="wk" type="time" aria-label="Lever"></div></div><div class="f"><label class="c" style="min-height:0"><input id="we" type="checkbox">Autres heures le week-end</label><div class="hrs" id="wer"><input id="bd2" type="time" aria-label="Coucher vendredi et samedi"><span>à</span><input id="wk2" type="time" aria-label="Lever samedi et dimanche"></div></div><label for="qt">Dernier rappel avant le coucher<select id="qt"><option value="0">Jusqu'au coucher</option><option value="30">30 minutes avant</option><option value="60">1 heure avant</option><option value="90">1 h 30 avant</option><option value="120">2 heures avant</option></select></label><p class="soft">Aucun rappel pendant que tu dors, et le niveau de l'eau ne bouge pas. La nouvelle journée commence à ton lever.</p></div></div></section></div><div class="view" id="v-reglages-objectif" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Objectif</h2><div class="set"><label for="goal"><span>Objectif : <span id="gl"></span></span><input id="goal" type="range" min="1000" max="4000" step="100"></label><label class="c"><input id="spo" type="checkbox">Je fais du sport aujourd'hui (+500 ml)</label><label class="c"><input id="hot" type="checkbox">Il fait chaud aujourd'hui (+500 ml)</label><p class="soft">L'objectif est un repère, pas un avis médical : les besoins varient, et l'alimentation en apporte une partie. En cas de maladie cardiaque ou rénale, suis la quantité donnée par ton médecin.</p></div></div></section></div><div class="view" id="v-reglages-contenants" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Mes contenants</h2><div class="set"><label for="us">Mon bouton « J'ai bu », c'est<select id="us"></select></label><label for="gs">Taille de ma gourde<select id="gs"><option value="330">330 ml</option><option value="500">500 ml</option><option value="750">750 ml</option><option value="1000">1 litre</option></select></label><p class="soft">Ces volumes sont des estimations. Pour une valeur précise, touche + puis « Quantité exacte ».</p></div></div></section></div><div class="view" id="v-reglages-extensions" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Assiette</h2><div class="set"><label class="c"><input id="ext" type="checkbox">Afficher le côté assiette</label>
     <label for="wm">Durée de la pause avant de se resservir<select id="wm"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option></select></label>
     <label class="c"><input id="aon" type="checkbox">Me poser la question le soir</label>
-    <label for="aat">À quelle heure<input id="aat" type="time"></label><p class="soft">La question arrive si Bulle est ouverte à cette heure-là. Désactiver l'extension cache la page, sans effacer ton calendrier.</p></div></div></section></div>
+    <label for="aat">À quelle heure<input id="aat" type="time"></label><p class="soft">La question arrive si Bulle est ouverte à cette heure-là. Masquer ce côté n'efface pas ton calendrier.</p></div></div></section></div>
 <div class="view" id="v-reglages-alertes" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Notifications et calendrier</h2><div class="set"><p class="soft" id="how">Les notifications arrivent tant que Bulle est ouverte. Si le téléphone la met en veille ou si tu la fermes, elles s'arrêtent : ajoute alors les rappels à ton calendrier. Ils reviennent chaque jour, à heures fixes, jamais pendant ton sommeil. Si tu changes tes horaires, supprime les anciens avant d'ajouter les nouveaux.</p><div class="row"><button class="act" id="ins" hidden></button><button class="act" id="ntf" hidden>Autoriser les notifications</button><button class="act" id="ics" hidden>Rappels pour mon calendrier</button><button id="tst" style="background:#ffffff24">Tester un rappel</button></div></div></div></section></div><div class="view" id="v-reglages-donnees" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Mes données</h2><div class="set"><p id="sav"></p><p class="soft">Ton historique reste sur cet appareil. Il n'est envoyé nulle part, et disparaît si tu effaces les données du site.</p></div></div></section></div>
 </main>
 <nav id="tabs" aria-label="Menu"><a href="#accueil" data-t="accueil"><svg viewBox="0 0 24 24"><path d="M3 11L12 3L21 11V21H14V15H10V21H3Z"/></svg>Accueil</a><a href="#suivi" data-t="suivi"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V4M19 20V9"/></svg>Suivi</a><button id="plus" aria-label="Ajouter une boisson"><i><svg viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></svg></i></button><a href="#aquarium" data-t="aquarium"><svg viewBox="0 0 24 24"><path d="M3 12Q9 4 16 12Q9 20 3 12ZM16 12L21 7V17Z"/><path d="M7.500 11.500v.1"/></svg>Aquarium</a><a href="#reglages" data-t="reglages"><svg viewBox="0 0 24 24"><path d="M3 7H11M17 7H21M3 17H7M13 17H21"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/></svg>Réglages</a></nav>
-<dialog id="sheet" aria-labelledby="sht"><div class="top"><h2 id="sht">Qu'as-tu bu ?</h2><button id="shx" aria-label="Fermer">×</button></div>
-  <div id="kinds" role="group" aria-label="Boisson"></div>
+<dialog id="sheet" aria-label="Ajouter"><div class="top"><div id="stabs" role="group" aria-label="Côté"><button data-s="eau">Eau</button><button data-s="assiette">Assiette</button></div><button id="shx" aria-label="Fermer">×</button></div>
+  <div id="se"><div id="kinds" role="group" aria-label="Boisson"></div>
   <div id="adds" role="group" aria-label="Touche ce qui y ressemble"></div>
   <div id="more"><button id="lb" aria-expanded="false">J'ai oublié de noter</button><button id="cb" aria-expanded="false">Quantité exacte</button></div>
   <div id="late" hidden><p></p><button data-f=".5"></button><button data-f="1"></button><button data-f="1.4"></button></div>
-  <form id="cus" hidden><input id="cml" type="number" min="10" max="2000" step="10" aria-label="Quantité en ml"><span>ml</span><button>Ajouter</button></form>
-</dialog>
+  <form id="cus" hidden><input id="cml" type="number" min="10" max="2000" step="10" aria-label="Quantité en ml"><span>ml</span><button>Ajouter</button></form></div>
+  <div id="sa"><h2 class="sq">Tu t'es resservi·e aujourd'hui ?</h2><div class="ans" role="group" aria-label="Réponse"><button data-a="1">Non, une assiette m'a suffi</button><button data-a="2">Oui, je me suis resservi·e</button><button data-a="3">C'est mon jour libre</button></div><div id="wait"><h3 id="wt"></h3><p id="wp"></p><div id="wc" class="num" role="timer" hidden></div><div class="row"><button class="dk" id="w1"></button><button id="w2"></button></div></div></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Annuler</button></div>
 <script>
 {
@@ -282,7 +303,7 @@ const freeUsed=k=>{const m=monday(k);return[0,1,2,3,4,5,6].some(n=>{const d=ymd(
 const run=()=>{let n=0,k=view();if(!A(k))k=ymd(dOf(k,-1));for(;A(k)===1||A(k)===3;k=ymd(dOf(k,-1)))if(A(k)===1)n++;return n};
 const record=()=>{let b=0,n=0,p='';for(const k of Object.keys(days).filter(A).sort()){if(p&&ymd(dOf(p,1))!==k)n=0;if(A(k)===2)n=0;if(A(k)===1)b=Math.max(b,++n);p=k}return b};
 const mark=(k,a)=>setDay(d=>{d.a=a},k);
-let mon=0,calSig='';
+let mon=0,calSig='',plateSay='';
 function plate(){
   document.body.classList.toggle('noext',!set.ext);if(!set.ext)return;
   const k=view(),a=A(k),n=run(),used=freeUsed(k);
@@ -291,6 +312,13 @@ function plate(){
   $('aq').textContent="Tu t'es resservi·e aujourd'hui ?";
   document.querySelectorAll('.ans button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.a===a);if(b.dataset.a==='3')b.disabled=used});
   $('ah').textContent=a===1?'Bravo, tu as écouté ta faim.':a===2?"C'est noté, et ce n'est pas grave. Tes jours réussis restent dans le calendrier.":a===3?'Profite bien. Ta série est protégée.':used?'Ton jour libre de la semaine est déjà pris.':'Réponds plutôt le soir, après le dernier repas.';
+  $('pt').textContent=n+(n>1?' jours':' jour');$('pr2').textContent=record();
+  document.querySelectorAll('.rail [data-a],#big2').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.a===a);if(b.dataset.a==='3')b.disabled=used});
+  $('big2').firstChild.textContent=a===1?'Noté, bravo':"Une assiette m'a suffi";$('big2').lastChild.textContent=a===1?'Touche pour annuler':a===2?'Tu peux encore corriger':"Je note ma journée";
+  const zz=!awake();$('axo2').dataset.mood=zz?'dodo':a===1?'fete':'ok';
+  const wk=[0,1,2,3,4,5,6].map(i=>ymd(dOf(monday(k),i)));$('dish').innerHTML=wk.map((d,i)=>`<i class="s${A(d)}${d===k?' now':''}">${'LMMJVSD'[i]}</i>`).join('');
+  $('dish').setAttribute('aria-label','Cette semaine : '+wk.filter(d=>A(d)===1).length+' jours sans se resservir');
+  plateSay=zz?'Je digère. Bonne nuit !':a===1?'Tu as écouté ta faim. Bravo !':a===2?"Ce n'est pas grave. On continue.":a===3?'Jour libre, on profite !':'Alors, ce repas ?';
   const now=dOf(k),m=new Date(now.getFullYear(),now.getMonth()+mon,1,12),q=JSON.stringify([k,mon,Object.keys(days).map(d=>d+A(d))]);
   waiting();if(q===calSig)return;calSig=q;
   $('ml').textContent=m.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase());$('mn').disabled=mon>=0;$('mn').style.opacity=mon>=0?.3:1;
@@ -304,9 +332,10 @@ function waiting(){
   const put=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t};
   put('wt',on?'On attend ensemble':end?'Alors, tu as encore faim ?':"J'hésite à me resservir");
   put('wp',on?'Pose ta fourchette, bois un peu, discute.':end?'Les deux réponses sont bonnes.':'La sensation de faim met souvent une vingtaine de minutes à baisser. Fais une petite pause, puis décide.');
+  put('say2',on?'Pause : encore '+$('wc').textContent:end?'Pause finie. Encore faim ?':plateSay);
   put('w1',on?"J'ai bu un verre":end?'Ça me suffit':'Pause de '+set.wm+' minutes');
   put('w2',on?'Arrêter la pause':"J'ai encore faim");$('w2').hidden=!w;
-  if(end&&!rt.rang){rt={...rt,rang:true};keep('rt',rt);sound();if(set.vib)try{navigator.vibrate?.(200)}catch{};notify('La pause est finie. Tu as encore faim ?','Pause terminée');toast('La pause est finie. Tu as encore faim ?')}
+  if(end&&!rt.rang){rt={...rt,rang:true};keep('rt',rt);sound();if(set.vib)try{navigator.vibrate?.(200)}catch{};notify('La pause est finie. Tu as encore faim ?','Pause terminée');if(document.visibilityState==='visible'&&!$('sheet').open)openSheet('assiette')}
 }
 function evening(){
   const k=key();if(!set.ext||!set.aon||A(k)||rt.asked===k||!awake()||Date.now()<on(dOf(k),set.aat))return;
@@ -316,11 +345,11 @@ function evening(){
 let sig='',decN=-1;
 function render(){
   const k=view(),d=days[k],T=sum(d),G=k===key()?goalOf():d?.goal||goalOf(),pct=T/G,pr=pearls(),zz=!awake();
-  $('tot').textContent=(live(d).some(e=>e.a)?'≈\u00a0':'')+L(T);$('tank').classList.toggle('night',zz);$('sub').textContent=pct>=1?'Objectif de '+L(G)+' atteint':'sur '+L(G)+', encore '+L(G-T);
-  $('water').style.height='calc(88px + '+(18+Math.min(1,pct)*36)+'%)';
+  $('tot').textContent=(live(d).some(e=>e.a)?'≈\u00a0':'')+L(T);$('tank').classList.toggle('night',zz);$('table').classList.toggle('zz',zz);document.body.classList.toggle('zz',zz);$('sub').textContent=pct>=1?'Objectif de '+L(G)+' atteint':'sur '+L(G)+', encore '+L(G-T);
+  $('water').style.height='min(calc(88px + '+(18+Math.min(1,pct)*36)+'%), calc(100% - 178px))';
   const tired=zz||rt.pause,D=due(),mood=D?'soif':zz?'dodo':pct>=1?'fete':tired?'dodo':'ok';$('axo').dataset.mood=mood;
   const hour=live(d).filter(e=>e.t>Date.now()-60*MIN).reduce((s,e)=>s+e.ml,0);
-  $('say').textContent=hour>1000?"Doucement ! Plus d'un litre en une heure, c'est beaucoup. On fait une pause.":D?msg:zz?"Je dors, et l'eau ne bouge pas. À "+hm(napping()?rt.nap:Date.now()<day(key()).W?day(key()).W:day(key(),1).W)+' !':pct>=1?'Aquarium plein, merci !':rt.pause?"Rappels en pause. Réveille-moi quand tu veux.":!T?'Un premier verre pour remplir ma maison ?':pct<.5?'Ça monte, continue comme ça.':'Plus que '+L(G-T)+' !';
+  $('say').textContent=hour>1000?"Doucement ! Plus d'un litre en une heure.":D?msg:zz?"Je dors, et l'eau ne bouge pas. À "+hm(napping()?rt.nap:Date.now()<day(key()).W?day(key()).W:day(key(),1).W)+' !':pct>=1?'Aquarium plein, merci !':rt.pause?"Rappels en pause. Réveille-moi quand tu veux.":!T?'Un premier verre pour remplir ma maison ?':pct<.5?'Ça monte, continue comme ça.':'Plus que '+L(G-T)+' !';
   plate();tick();
   const s=JSON.stringify([k,days,set,kind,zz,napping()]);if(s===sig)return;sig=s;
   $('kinds').innerHTML=KINDS.map(x=>`<button aria-pressed="${x===kind}">${x}</button>`).join('');
@@ -346,10 +375,10 @@ function render(){
   for(const i of ['int','wk','bd','wk2','bd2','qt','us','gs','goal','cml','nom','ton','vol','wm','aat'])if(document.activeElement!==$(i))$(i).value=set[i];
   for(const i of ['ada','stp','snd','we','vib','ext','aon'])$(i).checked=set[i];$('spo').checked=!!d?.sport;$('hot').checked=!!d?.heat;
   $('gl').textContent=L(set.goal)+(G>set.goal?', soit '+L(G)+" aujourd'hui":'');
-  document.querySelector('#hud h1').textContent=set.nom;$('prl2').textContent=pr+(pr>1?' perles':' perle');
-  const sk=SKIN[set.skin]||SKIN.rose;sk.forEach((c,i)=>$('axo').style.setProperty('--a'+(i+1),c));
+  document.querySelectorAll('.hud h1').forEach(h=>h.textContent=set.nom);$('prl2').textContent=pr+(pr>1?' perles':' perle');
+  const sk=SKIN[set.skin]||SKIN.rose;sk.forEach((c,i)=>document.documentElement.style.setProperty('--a'+(i+1),c));
   [...$('skin').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===set.skin));
-  const R={rappels:$('int').selectedOptions[0]?.textContent,sons:set.snd?$('ton').selectedOptions[0]?.textContent:'Muet',sommeil:set.bd+' à '+set.wk,objectif:L(G),contenants:usual().n,alertes:'',donnees:'',extensions:set.ext?'1 active':'Aucune active'};
+  const R={rappels:$('int').selectedOptions[0]?.textContent,sons:set.snd?$('ton').selectedOptions[0]?.textContent:'Muet',sommeil:set.bd+' à '+set.wk,objectif:L(G),contenants:usual().n,alertes:'',donnees:'',extensions:set.ext?'Affiché':'Masqué'};
   for(const i in R)$('r-'+i).textContent=R[i];
   tray();
 }
@@ -399,18 +428,36 @@ $('adds').onclick=e=>{const b=e.target.closest('button');if(b)add(VES().find(v=>
 const flip=(b,p)=>$(b).onclick=()=>{$(p).hidden=!$(p).hidden;$(b).setAttribute('aria-expanded',!$(p).hidden);tick()};flip('lb','late');flip('cb','cus');
 $('late').onclick=e=>{if(e.target.dataset.f){add(amt(+e.target.dataset.f))}};
 /* Navigation : un onglet = une ancre, donc le bouton Retour marche */
-const go=()=>{const h=location.hash.slice(1),v=document.getElementById('v-'+h)?h==='suivi-assiette'&&!set.ext?'suivi':h:'accueil';
+let side=rt.side==='assiette'?'assiette':'eau';const pg=$('pager');
+function setSide(x){
+  side=set.ext?x:'eau';if(rt.side!==side){rt={...rt,side};keep('rt',rt)}
+  const sf=side==='eau'?'':'-assiette';for(const t of ['accueil','suivi'])document.querySelector(`#tabs [data-t=${t}]`).href='#'+t+sf;
+  $('hseg').querySelectorAll('a').forEach((a,i)=>(i===1)===(side==='assiette')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.body.classList.toggle('side2',side==='assiette')}
+const slide=smooth=>pg.scrollTo({left:side==='assiette'?pg.clientWidth:0,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'});
+const go=()=>{let h=location.hash.slice(1);if(!h)h=side==='eau'?'accueil':'accueil-assiette';
+  const was=!$('v-accueil').hidden,home=h==='accueil'||h==='accueil-assiette';
+  if(home||h.startsWith('suivi'))setSide(h.endsWith('-assiette')?'assiette':'eau');
+  const v=home?'accueil':h==='suivi-assiette'&&!set.ext?'suivi':document.getElementById('v-'+h)?h:'accueil';
   document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);
   document.querySelectorAll('#tabs a').forEach(a=>v.split('-')[0]===a.dataset.t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('main').scrollTop=0};
+  $('main').scrollTop=0;if(v==='accueil')slide(was)};
+let sc;pg.addEventListener('scroll',()=>{clearTimeout(sc);sc=setTimeout(()=>{if(!pg.clientWidth)return;const x=pg.scrollLeft>pg.clientWidth/2?'assiette':'eau';if(x!==side){setSide(x);try{history.replaceState(null,'','#accueil'+(x==='eau'?'':'-assiette'))}catch{}}},120)});
+addEventListener('resize',()=>{if(pg.clientWidth)slide()});
 addEventListener('hashchange',go);go();
-document.querySelector('.ans').onclick=e=>{const a=+e.target.dataset.a,k=view();if(a)mark(k,A(k)===a?0:a)};
+const answer=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=+b.dataset.a,k=view(),was=A(k);mark(k,was===a?0:a);if($('sheet').open)$('sheet').close();toast(was===a?'Réponse retirée.':['','Noté : une assiette a suffi.','Noté. Demain est un autre jour.','Jour libre noté, profite.'][a],()=>mark(k,was))};
+document.querySelectorAll('.ans,#table .rail,#big2').forEach(x=>x.onclick=answer);
+$('rw').onclick=e=>{e.stopPropagation();if(!rt.wait)startWait();openSheet('assiette')};
+$('axo2').append($('axo').firstElementChild.cloneNode(true));
 $('cal').onclick=e=>{const k=e.target.dataset.d;if(!k)return;let a=(A(k)+1)%4;if(a===3&&freeUsed(k))a=0;mark(k,a)};
 $('mp').onclick=()=>{mon--;plate()};$('mn').onclick=()=>{mon=Math.min(0,mon+1);plate()};
+const startWait=()=>{rt={...rt,wait:Date.now()+set.wm*MIN,rang:false};keep('rt',rt);waiting()};
 const stopWait=()=>{rt={...rt,wait:0,rang:false};keep('rt',rt);waiting()};
-$('w1').onclick=()=>{if(!rt.wait){rt={...rt,wait:Date.now()+set.wm*MIN,rang:false};keep('rt',rt);waiting()}else if(rt.wait>Date.now())add(usual().ml);else{stopWait();toast('Bien écouté.')}};
-$('w2').onclick=()=>{const end=rt.wait<=Date.now();stopWait();if(end){const k=view();if(A(k)!==3)mark(k,2);toast('Bon appétit, profite.')}};
-$('plus').onclick=()=>{$('late').hidden=$('cus').hidden=true;for(const b of ['lb','cb'])$(b).setAttribute('aria-expanded',false);$('sheet').showModal()};
+$('w1').onclick=()=>{if(!rt.wait)startWait();else if(rt.wait>Date.now())add(usual().ml);else{stopWait();$('sheet').close();toast('Bien écouté.')}};
+$('w2').onclick=()=>{const end=rt.wait<=Date.now();stopWait();if(end){$('sheet').close();const k=view();if(A(k)!==3)mark(k,2);toast('Bon appétit, profite.')}};
+function openSheet(x){if(!set.ext)x='eau';$('se').hidden=x!=='eau';$('sa').hidden=x==='eau';$('stabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===x));if(!$('sheet').open)$('sheet').showModal()}
+$('stabs').onclick=e=>{if(e.target.dataset.s)openSheet(e.target.dataset.s)};
+$('plus').onclick=()=>{$('late').hidden=$('cus').hidden=true;for(const b of ['lb','cb'])$(b).setAttribute('aria-expanded',false);openSheet(side)};
 $('shx').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet')){const q=$('sheet').getBoundingClientRect();if(e.clientY<q.top||e.clientX<q.left||e.clientX>q.right)$('sheet').close()}};
 $('nom').onchange=e=>{ch({nom:e.target.value.trim()||'Bulle'});e.target.value=set.nom};
 $('skin').onclick=e=>{if(e.target.dataset.s)ch({skin:e.target.dataset.s})};
@@ -422,7 +469,7 @@ $('cus').onsubmit=e=>{e.preventDefault();const v=Math.round(+$('cml').value);if(
 $('int').onchange=e=>ch({int:+e.target.value});$('goal').oninput=e=>$('gl').textContent=L(+e.target.value);$('goal').onchange=e=>ch({goal:+e.target.value});
 for(const i of ['wk','bd','wk2','bd2'])$(i).onchange=e=>{const v=e.target.value,o=i.startsWith('wk')?i.replace('wk','bd'):i.replace('bd','wk');if(v&&v!==set[o])ch({[i]:v});else e.target.value=set[i]};
 for(const i of ['qt','gs','wm'])$(i).onchange=e=>ch({[i]:+e.target.value});$('us').onchange=e=>ch({us:e.target.value});
-for(const i of ['ada','stp','snd','we','vib','ext','aon'])$(i).onchange=e=>ch({[i]:e.target.checked});
+for(const i of ['ada','stp','snd','we','vib','ext','aon'])$(i).onchange=e=>{ch({[i]:e.target.checked});if(i==='ext')setSide(side)};
 $('spo').onchange=e=>setDay(d=>d.sport=e.target.checked);$('hot').onchange=e=>setDay(d=>d.heat=e.target.checked);
 const snooze=()=>{testing=0;rt={...rt,due:false,snooze:Date.now()+10*MIN};keep('rt',rt);render()};
 const pause=()=>{rt={...rt,pause:!rt.pause,fired:Date.now(),due:false,snooze:0};keep('rt',rt);render();tray()};
