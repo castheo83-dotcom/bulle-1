@@ -69,7 +69,7 @@ section{padding-block:clamp(34px,5vw,60px)}
 #week .hit i{background:var(--sun)}
 #shop{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
 #shop div{background:#ffb3c4;border-radius:22px;padding:14px;text-align:center;font-weight:800;line-height:1.25}
-#shop svg{height:92px;width:100%;margin-bottom:8px}#shop .no svg *{fill:#d9607f;stroke:#d9607f}
+#shop svg{height:92px;width:100%;margin-bottom:8px}#shop .no svg{opacity:.5}
 #shop small{display:block;font-size:14px;font-weight:700}
 .set{display:grid;gap:26px;margin-top:26px}.set .act{justify-self:start}
 .set label,.me label,.f{display:grid;gap:6px;font-weight:800;align-content:start}
@@ -95,7 +95,8 @@ main{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}.view{
 #menu{margin-top:20px;display:grid}#menu a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:18px 28px 18px 0;color:inherit;text-decoration:none;border-bottom:1px solid #ffffff2e;position:relative}
 #menu a:after{content:"›";position:absolute;right:4px;top:50%;transform:translateY(-54%);font-size:28px;color:var(--sun)}#menu span{color:#b9dde1}
 .back{display:inline-block;padding:10px 0;margin-top:-14px;color:var(--sun);font-weight:800;text-decoration:none}
-.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 34px;margin-top:20px}#skin{display:flex;gap:10px}#skin button{width:48px;height:48px;border-radius:50%;padding:0;border:4px solid #fff8}#skin [aria-pressed=true]{border-color:#43102a}
+.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 34px;margin-top:20px}#skin{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#skin button{background:none;padding:4px 0;font-size:14px;font-weight:800;color:inherit;display:grid;justify-items:center;gap:4px}#skin i{width:48px;height:48px;border-radius:50%;background:var(--c);border:4px solid #fff8;pointer-events:none}#skin [aria-pressed=true] i{border-color:#43102a}
+#bowl{margin-top:16px;height:210px;border-radius:28px;overflow:hidden;display:grid;place-items:end center;background:linear-gradient(#35c3c6,#0b8b9b 74%,var(--sand) 74%)}#axo3{width:220px;margin-bottom:14px}
 dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:640px;max-height:92%;overflow:auto;border:0;border-radius:26px 26px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));background:var(--sand);color:var(--sink)}
 dialog::backdrop{background:#021a20b0}dialog[open]{animation:up .25s ease-out}@keyframes up{from{transform:translateY(100%)}}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.top h2{font-size:26px}.top button{font-size:28px;padding:0;width:44px}
@@ -131,6 +132,8 @@ dialog::backdrop{background:#021a20b0}dialog[open]{animation:up .25s ease-out}@k
 @media(max-width:760px){#shop{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}#adds{gap:6px}#adds button{font-size:13px;border-radius:16px}#adds small{font-size:13px}#log li{grid-template-columns:48px 1fr 84px 22px 44px;gap:6px}#log input{padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bub{display:none}}
 @media(max-height:640px){.night#tank:before{display:none}#axo,#axo2{width:190px}#axo{margin-left:-95px}#tank .say,#table .say{bottom:276px;font-size:15px;line-height:1.25}#table .say{bottom:268px}.rail{top:144px;gap:0}.rail svg{width:38px;height:38px;padding:9px}}
+@supports not (color:light-dark(#fff,#000)){:root{--wall:#ffc2cc;--wall2:#ffd8d2;--wink:#4a1030}#table{--w:#ffd76a;--ti:#43260c}.side2 #hseg{color:#43260c}}
+#far{margin:0;padding-left:22px;display:grid;gap:22px}#far li>*{margin-top:8px}#far li>b{margin:0}#far a.act{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:800;border-radius:14px;padding:0 18px;color:var(--sink)}#fcode{display:block;width:100%;font:13px monospace;border:0;border-radius:12px;padding:10px;background:#f2fdfd;color:#06363f;word-break:break-all}
 </style></head><body>
 <main id="main">
 <div class="view" id="v-accueil"><nav class="seg" id="hseg" aria-label="Côté"><a href="#accueil">Eau</a><a href="#accueil-assiette">Assiette</a></nav><div id="pager"><div class="pane"><div id="tank">
@@ -185,6 +188,7 @@ dialog::backdrop{background:#021a20b0}dialog[open]{animation:up .25s ease-out}@k
   <p class="soft">Un jour oublié ? Touche-le pour le changer. Le jour libre, un par semaine, ne casse pas ta série.</p>
   <p class="soft">Le but est d'écouter ta faim, pas de te priver : si tu as encore faim, mange. Si compter devient pesant, masque ce côté dans Réglages, Assiette, et parles-en à un professionnel de santé.</p></div></section></div>
 <div class="view pinkb" id="v-aquarium" hidden><section><div class="in"><h2>Mon aquarium</h2>
+  <div id="bowl"><div class="axo" id="axo3" data-mood="ok" role="img" aria-label="Aperçu de ton axolotl"></div></div>
   <div class="me"><label for="nom">Nom de ton axolotl<input id="nom" maxlength="16" autocomplete="off"></label><div class="f"><span>Couleur</span><div id="skin" role="group" aria-label="Couleur"></div></div></div>
   <h3>Décors</h3><p style="margin-top:8px">Une perle par objectif atteint, une par défi réussi. Tu as <b id="prl2"></b>.</p><div id="shop"></div></div></section></div>
 <div class="view" id="v-reglages" hidden><section><div class="in nar"><h2>Réglages</h2><nav id="menu" aria-label="Réglages"><h3>Eau</h3><a href="#reglages-rappels"><b>Rappels</b><span id="r-rappels"></span></a><a href="#reglages-objectif"><b>Objectif</b><span id="r-objectif"></span></a><a href="#reglages-contenants"><b>Mes contenants</b><span id="r-contenants"></span></a><h3>Assiette</h3><a href="#reglages-extensions"><b>Suivi de l'assiette</b><span id="r-extensions"></span></a><h3>Général</h3><a href="#reglages-sommeil"><b>Sommeil</b><span id="r-sommeil"></span></a><a href="#reglages-sons"><b>Son et vibration</b><span id="r-sons"></span></a><a href="#reglages-alertes"><b>Notifications et calendrier</b><span id="r-alertes"></span></a><a href="#reglages-donnees"><b>Mes données</b><span id="r-donnees"></span></a></nav></div></section></div>
@@ -192,7 +196,7 @@ dialog::backdrop{background:#021a20b0}dialog[open]{animation:up .25s ease-out}@k
     <label for="wm">Durée de la pause avant de se resservir<select id="wm"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option></select></label>
     <label class="c"><input id="aon" type="checkbox">Me poser la question le soir</label>
     <label for="aat">À quelle heure<input id="aat" type="time"></label><p class="soft">La question s'affiche à cette heure-là si Bulle est ouverte, sinon à ta prochaine ouverture avant le coucher. Masquer ce côté n'efface pas ton calendrier.</p></div></div></section></div>
-<div class="view" id="v-reglages-alertes" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Notifications et calendrier</h2><div class="set"><p class="soft" id="how">Les notifications arrivent tant que Bulle est ouverte. Si le téléphone la met en veille ou si tu la fermes, elles s'arrêtent : ajoute alors les rappels à ton calendrier. Ils reviennent chaque jour, à heures fixes, jamais pendant ton sommeil. Si tu changes tes horaires, supprime les anciens avant d'ajouter les nouveaux.</p><p id="nst" role="status"></p><div class="row"><button class="act" id="ins" hidden></button><button class="act" id="ntf" hidden>Autoriser les notifications</button><button class="act" id="ics" hidden>Rappels pour mon calendrier</button><button id="tst" style="background:#ffffff24">Tester un rappel</button></div></div></div></section></div><div class="view" id="v-reglages-donnees" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Mes données</h2><div class="set"><p id="sav"></p><p class="soft">Ton historique reste sur cet appareil. Il n'est envoyé nulle part, et disparaît si tu effaces les données du site.</p></div></div></section></div>
+<div class="view" id="v-reglages-alertes" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Notifications et calendrier</h2><div class="set"><p class="soft" id="how">Pour être prévenu·e même quand Bulle est fermée, suis les trois étapes ci-dessous, une seule fois.</p><p id="nst" role="status"></p><ol id="far" hidden><li><b>Créer mon code</b><p class="soft">Il contient tes horaires et l'adresse de ce téléphone. Ne le partage avec personne.</p><button class="act" id="fgo">Créer mon code</button><textarea id="fcode" readonly rows="3" aria-label="Mon code" hidden></textarea><button class="act" id="fcp" hidden>Copier le code</button></li><li><b>Le coller sur GitHub</b><p class="soft">Dans « Name », écris BULLE. Dans « Secret », colle le code, puis touche « Add secret ».</p><a class="act" id="fse" target="_blank" rel="noopener">Ouvrir GitHub</a></li><li><b>Envoyer un essai</b><p class="soft">Touche « Run workflow », puis le bouton vert. Ferme Bulle : la notification arrive en une minute environ.</p><a class="act" id="fru" target="_blank" rel="noopener">Lancer l'essai</a></li></ol><p id="fst" role="status"></p><p class="soft">GitHub envoie les rappels aux heures prévues, souvent avec 5 à 30 minutes de retard. Bulle doit être installée sur l'écran d'accueil. En secours, les rappels du calendrier sonnent à l'heure exacte ; supprime les anciens si tu changes tes horaires.</p><div class="row"><button class="act" id="ins" hidden></button><button class="act" id="ntf" hidden>Autoriser les notifications</button><button class="act" id="ics" hidden>Rappels pour mon calendrier</button><button id="tst" style="background:#ffffff24">Tester un rappel</button></div></div></div></section></div><div class="view" id="v-reglages-donnees" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Mes données</h2><div class="set"><p id="sav"></p><p class="soft">Ton historique reste sur cet appareil. Il n'est envoyé nulle part, et disparaît si tu effaces les données du site.</p></div></div></section></div>
 </main>
 <nav id="tabs" aria-label="Menu"><a href="#accueil" data-t="accueil"><svg viewBox="0 0 24 24"><path d="M3 11L12 3L21 11V21H14V15H10V21H3Z"/></svg>Accueil</a><a href="#suivi" data-t="suivi"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V4M19 20V9"/></svg>Suivi</a><button id="plus" aria-label="Ajouter une boisson"><i><svg viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></svg></i></button><a href="#aquarium" data-t="aquarium"><svg viewBox="0 0 24 24"><path d="M3 12Q9 4 16 12Q9 20 3 12ZM16 12L21 7V17Z"/><path d="M7.500 11.500v.1"/></svg>Aquarium</a><a href="#reglages" data-t="reglages"><svg viewBox="0 0 24 24"><path d="M3 7H11M17 7H21M3 17H7M13 17H21"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/></svg>Réglages</a></nav>
 <dialog id="sheet" aria-label="Ajouter"><div class="top"><div id="stabs" role="group" aria-label="Côté"><button data-s="eau">Eau</button><button data-s="assiette">Assiette</button></div><button id="shx" aria-label="Fermer">×</button></div>
@@ -376,7 +380,7 @@ function render(){
   if(pr!==decN){
     const nw=decN>=0&&DEC.find(x=>x[1]>decN&&x[1]<=pr);decN=pr;
     $('decor').innerHTML=DEC.filter(x=>pr>=x[1]).map(x=>`<svg viewBox="${x[3]}" style="${x[2]}">${x[4]}</svg>`).join('');
-    $('shop').innerHTML=DEC.map(x=>`<div class="${pr>=x[1]?'':'no'}"><svg viewBox="${x[3]}">${x[4]}</svg>${x[0]}<small>${pr>=x[1]?'Débloqué':x[1]+(x[1]>1?' perles':' perle')}</small></div>`).join('');
+    $('shop').innerHTML=DEC.map(x=>`<div class="${pr>=x[1]?'':'no'}"><svg viewBox="${x[3]}">${x[4]}</svg>${x[0]}<small>${pr>=x[1]?'Débloqué':'Encore '+(x[1]-pr)+(x[1]-pr>1?' perles':' perle')}</small></div>`).join('');
     if(nw&&synced!=='boot')setTimeout(()=>toast('Nouveau décor : '+nw[0]),900)}
   for(const i of ['int','wk','bd','wk2','bd2','qt','us','gs','goal','cml','nom','ton','vol','wm','aat'])if(document.activeElement!==$(i))$(i).value=set[i];
   for(const i of ['ada','stp','snd','we','vib','ext','aon'])$(i).checked=set[i];const td=days[key()],g=goalOf();$('spo').checked=!!td?.sport;$('hot').checked=!!td?.heat;
@@ -384,11 +388,16 @@ function render(){
   $('gl').textContent=L(set.goal)+(g>set.goal?', soit '+L(g)+" aujourd'hui":'');
   document.querySelectorAll('.hud h1').forEach(h=>h.textContent=set.nom);$('prl2').textContent=pr+(pr>1?' perles':' perle');
   const sk=SKIN[set.skin]||SKIN.rose;sk.forEach((c,i)=>document.documentElement.style.setProperty('--a'+(i+1),c));
+  /* Safari garde parfois l'ancienne couleur dans les pages cachées : on peint chaque partie directement */
+  for(const at of ['fill','stroke'])document.querySelectorAll('.axo ['+at+'^="var(--a"]').forEach(x=>x.style[at]=sk[x.getAttribute(at).match(/a(\d)/)[1]-1]);
   [...$('skin').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===set.skin));
   const R={rappels:$('int').selectedOptions[0]?.textContent,sons:set.snd?$('ton').selectedOptions[0]?.textContent:'Muet',sommeil:set.bd+' à '+set.wk+(set.we?', week-end à part':''),objectif:L(g),contenants:usual().n,alertes:NS,donnees:'Enregistrées',extensions:set.ext?'Affiché':'Masqué'};
   for(const i in R)$('r-'+i).textContent=R[i];
-  tray();
+  tray();far?.();saveState();
 }
+let far=null;
+/* Petit résumé lisible par le service worker, pour adapter le texte quand Bulle est fermée */
+function saveState(){if(!('caches'in window))return;const k=key();caches.open('bulle-etat').then(c=>c.put('etat',new Response(JSON.stringify({nom:set.nom,fin:mid(k),ml:sum(days[k]),but:goalOf(),bu:lastDrink(),pause:rt.pause,dodo:rt.nap})))).catch(()=>{})}
 let tm;const TITLE=document.title;
 function tick(){
   if(set.ext){waiting();evening()}
@@ -429,7 +438,7 @@ function fun(n){const a=$('axo');a.classList.remove('hop');void a.offsetWidth;a.
 function toast(t,undo){clearTimeout(tm);const o=$('toast'),[s,b]=o.children;s.textContent=t;b.hidden=!undo;b.onclick=()=>{o.hidden=true;undo()};o.hidden=false;tm=setTimeout(()=>o.hidden=true,6000)}
 
 $('int').innerHTML=[15,20,30,45,60,75,90,120,180].map(m=>`<option value="${m}">${m<60?m+' minutes':m%60?Math.floor(m/60)+' h '+m%60:m/60+(m>60?' heures':' heure')}</option>`).join('');
-$('skin').innerHTML=Object.entries(SKIN).map(([n,c])=>`<button data-s="${n}" aria-label="${n}" style="background:${c[0]}"></button>`).join('');
+$('skin').innerHTML=Object.entries(SKIN).map(([n,c])=>`<button data-s="${n}" aria-label="${n}" style="--c:${c[0]}"><i></i>${n[0].toUpperCase()+n.slice(1)}</button>`).join('');
 $('kinds').onclick=e=>{if(e.target.tagName==='BUTTON'){kind=e.target.textContent;render()}};
 $('big').onclick=()=>add(usual().ml);
 $('adds').onclick=e=>{const b=e.target.closest('button');if(b)add(VES().find(v=>v.id===b.dataset.v).ml)};
@@ -456,7 +465,7 @@ addEventListener('hashchange',go);go();
 const answer=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=+b.dataset.a,k=view(),was=A(k);mark(k,was===a?0:a);if($('sheet').open)$('sheet').close();toast(was===a?'Réponse retirée.':['','Noté : une assiette a suffi.','Noté. Demain est un autre jour.','Jour libre noté, profite.'][a],()=>mark(k,was))};
 document.querySelectorAll('.ans,#table .rail,#big2').forEach(x=>x.onclick=answer);
 $('rw').onclick=e=>{e.stopPropagation();if(!rt.wait)startWait();openSheet('assiette')};
-$('axo2').append($('axo').firstElementChild.cloneNode(true));
+for(const a of ['axo2','axo3'])$(a).append($('axo').firstElementChild.cloneNode(true));sig='';
 $('cal').onclick=e=>{const k=e.target.dataset.d;if(!k)return;let a=(A(k)+1)%4;if(a===3&&freeUsed(k))a=0;mark(k,a)};
 $('mp').onclick=()=>{mon--;plate()};$('mn').onclick=()=>{mon=Math.min(0,mon+1);plate()};
 const startWait=()=>{rt={...rt,wait:Date.now()+set.wm*MIN,rang:false};keep('rt',rt);waiting()};
@@ -468,7 +477,7 @@ $('stabs').onclick=e=>{if(e.target.dataset.s)openSheet(e.target.dataset.s)};
 $('plus').onclick=()=>{$('late').hidden=$('cus').hidden=true;for(const b of ['lb','cb'])$(b).setAttribute('aria-expanded',false);openSheet(side)};
 $('shx').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet')){const q=$('sheet').getBoundingClientRect();if(e.clientY<q.top||e.clientX<q.left||e.clientX>q.right)$('sheet').close()}};
 $('nom').onchange=e=>{ch({nom:e.target.value.trim()||'Bulle'});e.target.value=set.nom};
-$('skin').onclick=e=>{if(e.target.dataset.s)ch({skin:e.target.dataset.s})};
+$('skin').onclick=e=>{const n=e.target.closest('button')?.dataset.s;if(n){ch({skin:n});toast(set.nom+' est maintenant '+n+'.')}};
 $('aat').onchange=e=>{if(e.target.value)ch({aat:e.target.value});else e.target.value=set.aat};
 $('ton').onchange=e=>{ch({ton:e.target.value});sound(true)};$('vol').onchange=e=>{ch({vol:+e.target.value});sound(true)};$('ply').onclick=()=>sound(true);
 $('bed').onclick=()=>{const k=key();rt=napping()?{...rt,nap:0,fired:Date.now(),due:false}:{...rt,nap:day(k,Date.now()<day(k).W?0:1).W,due:false,snooze:0};testing=0;keep('rt',rt);render();if(napping())toast('Bonne nuit. Aucun rappel avant '+hm(rt.nap)+'.')};
@@ -544,6 +553,31 @@ else{perm('À installer');$('nst').textContent="Sur iPhone, les notifications ma
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('ins').textContent='Installer Bulle';$('ins').hidden=false;$('ins').onclick=async()=>{await e.prompt();$('ins').hidden=true}});
 addEventListener('appinstalled',()=>$('ins').hidden=true);
 navigator.storage?.persist?.().catch(()=>{});
+/* Notifications app fermée : le téléphone crée sa clé, GitHub envoie (voir .github/rappels.mjs) */
+if('PushManager'in window&&'Notification'in window){
+  const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  const plan=()=>[set.wk,set.bd,set.we?set.wk2:set.wk,set.we?set.bd2:set.bd,set.int,set.qt,Intl.DateTimeFormat().resolvedOptions().timeZone];
+  const [own]=location.hostname.split('.'),rep=location.pathname.split('/')[1],gh='https://github.com/'+own+'/'+rep;
+  let pu=read('push',null);$('far').hidden=false;$('fse').href=gh+'/settings/secrets/actions/new';$('fru').href=gh+'/actions/workflows/rappels.yml';
+  const show=()=>{const c=btoa(JSON.stringify({e:pu.e,p:pu.p,a:pu.a,k:pu.k,h:plan()}));$('fcode').value=c;$('fcode').hidden=$('fcp').hidden=false};
+  far=()=>{if(!pu)return;const same=JSON.stringify(plan())===pu.h;if($('fcode').value)show();
+    $('fst').textContent=pu.lost?'Ce téléphone ne reçoit plus les notifications. Refais les étapes 1 et 2.':!pu.h?'Code créé. Il reste à le copier, puis à le coller sur GitHub.':same?'Code copié avec tes horaires actuels.':'Tes horaires ont changé. Recrée le code et remplace celui de GitHub (BULLE, puis le crayon).'};
+  $('fgo').onclick=async()=>{const b=$('fgo');
+    try{
+      if(await Notification.requestPermission()!=='granted'){$('fst').textContent='Les notifications sont refusées. Autorise-les dans les réglages du téléphone, Notifications, Bulle.';return}
+      b.disabled=true;const w=await reg;if(!w)throw 0;
+      let k=pu?.k;if(!k){const g=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),j=await crypto.subtle.exportKey('jwk',g.privateKey);k=[j.d,j.x,j.y]}
+      const raw=x=>Uint8Array.from(atob(x.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0)),pub=new Uint8Array(65);pub[0]=4;pub.set(raw(k[1]),1);pub.set(raw(k[2]),33);
+      const old=await w.pushManager.getSubscription();if(old)await old.unsubscribe();
+      const q=await w.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pub});
+      pu={e:q.endpoint,p:b64(q.getKey('p256dh')),a:b64(q.getKey('auth')),k,h:''};keep('push',pu);show();far();
+    }catch{$('fst').textContent="Le code n'a pas pu être créé. Ouvre Bulle depuis son icône, vérifie ta connexion, puis réessaie."}
+    finally{b.disabled=false;render()}};
+  $('fcp').onclick=async()=>{show();try{await navigator.clipboard.writeText($('fcode').value)}catch{$('fcode').focus();$('fcode').select();if(!document.execCommand('copy')){toast('Appuie longtemps sur le code pour le copier.');return}}
+    pu.h=JSON.stringify(plan());keep('push',pu);far();toast('Code copié.')};
+  reg.then(async w=>{if(w&&pu&&!await w.pushManager.getSubscription()){pu.lost=true;far()}}).catch(()=>{});
+}
+
 keep('rt',rt);render();setup();
 }
 </script></body></html>

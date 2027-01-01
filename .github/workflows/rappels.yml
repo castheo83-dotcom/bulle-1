@@ -1,0 +1,20 @@
+# Envoie les rappels de Bulle sur le téléphone, même quand l'app est fermée.
+name: Rappels
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+concurrency: rappels
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/rappels.mjs
+        env:
+          BULLE: ${{ secrets.BULLE }}
+          GH_TOKEN: ${{ github.token }}

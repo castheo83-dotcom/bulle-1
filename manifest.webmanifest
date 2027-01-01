@@ -1,5 +1,5 @@
 {
-  "name": "Bulle, rappel d'eau", "short_name": "Bulle", "lang": "fr",
+  "name": "Bulle, eau et assiette", "short_name": "Bulle", "lang": "fr",
   "start_url": "./", "scope": "./", "display": "standalone",
   "background_color": "#064b57", "theme_color": "#032b33",
   "icons": [
