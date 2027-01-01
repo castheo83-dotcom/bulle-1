@@ -1,5 +1,5 @@
 // Réseau d'abord, copie locale si hors ligne : une mise à jour sur GitHub arrive donc toute seule.
-const C = 'bulle-10';
+const C = 'bulle-11';
 const F = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(F)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));
