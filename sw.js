@@ -1,5 +1,5 @@
 // Réseau d'abord, copie locale si hors ligne : une mise à jour sur GitHub arrive donc toute seule.
-const C = 'bulle-8';
+const C = 'bulle-9';
 const F = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(F)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));
@@ -10,21 +10,24 @@ self.addEventListener('fetch', e => {
     return r;
   }).catch(async () => (await caches.match(e.request, { ignoreSearch: true })) || (e.request.mode === 'navigate' ? caches.match('./') : Response.error())));
 });
-// Rappel envoyé par GitHub : Bulle peut être fermée. Un iPhone exige qu'une notification s'affiche à chaque envoi.
+// Rappel envoyé par le serveur : Bulle peut être fermée. Un iPhone exige qu'une notification s'affiche à chaque envoi.
 self.addEventListener('push', e => e.waitUntil((async () => {
   let d = {}, s = {};
   try { d = e.data.json(); } catch {}
   try { s = await (await (await caches.open('bulle-etat')).match('etat')).json(); } catch {}
   const L = ml => (ml / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' L', t = Date.now(), jour = t < s.fin;
-  const M = ['Une gorgée ?', 'Pause eau, juste un petit verre.', 'Un verre pour toi, un aquarium pour moi.'];
-  const nom = s.nom || 'Bulle', body = d.essai ? 'Ça marche : je peux te prévenir même quand je suis fermé.'
-    : jour && s.ml >= s.but ? 'Objectif atteint, bravo ! Rien à rattraper.'
-    : jour && t - s.bu < 12e5 ? 'Bien joué pour ton dernier verre. ' + L(s.ml) + ' sur ' + L(s.but) + '.'
-    : M[Math.floor(Math.random() * M.length)] + (s.but ? ' ' + L(jour ? s.ml : 0) + ' sur ' + L(s.but) + '.' : '');
-  const h = new Date(), bilan = !d.essai && h.getDay() === 0 && h.getHours() >= 18 ? ' Ton bilan de la semaine est prêt.' : '';
-  await self.registration.showNotification(d.essai ? nom + ' : essai réussi' : nom + " t'attend", { body: body + bilan, icon: 'icon-192.png', tag: 'eau', renotify: true });
+  const M = ['Une gorgée ?', 'Pause eau, juste un petit verre.', 'Un verre pour toi, un aquarium pour moi.'], nom = s.nom || 'Bulle';
+  const h = new Date(), bilan = h.getDay() === 0 && h.getHours() >= 18 ? ' Ton bilan de la semaine est prêt.' : '';
+  const [titre, body, tag, va] = d.q === 9 ? [nom + ' : essai réussi', 'Ça marche : je peux te prévenir même quand je suis fermé.', 'eau', 'accueil']
+    : d.q === 1 ? ['Ta journée', "Tu t'es resservi·e aujourd'hui ?", 'soir', 'accueil-assiette']
+    : d.q === 2 ? ['Pause terminée', 'La pause est finie. Tu as encore faim ?', 'faim', 'accueil-assiette']
+    : [nom + " t'attend", (jour && s.ml >= s.but ? 'Objectif atteint, bravo ! Rien à rattraper.'
+      : jour && t - s.bu < 12e5 ? 'Bien joué pour ton dernier verre. ' + L(s.ml) + ' sur ' + L(s.but) + '.'
+      : M[Math.floor(Math.random() * M.length)] + (s.but ? ' ' + L(jour ? s.ml : 0) + ' sur ' + L(s.but) + '.' : '')) + bilan, 'eau', 'accueil'];
+  await self.registration.showNotification(titre, { body, icon: 'icon-192.png', tag, renotify: true, data: { va } });
 })()));
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  e.waitUntil(clients.matchAll({ type: 'window' }).then(l => l[0] ? l[0].focus() : clients.openWindow('./')));
+  const va = e.notification.data?.va || 'accueil';
+  e.waitUntil(clients.matchAll({ type: 'window' }).then(l => { if (!l[0]) return clients.openWindow('./#' + va); l[0].postMessage({ va }); return l[0].focus(); }));
 });

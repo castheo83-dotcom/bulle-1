@@ -1,0 +1,9 @@
+{
+  "name": "bulle-rappels",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "TELEPHONES", "class_name": "Telephone" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Telephone"] }]
+}

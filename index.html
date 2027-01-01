@@ -167,7 +167,7 @@ dialog::backdrop{background:#021a20b0}dialog[open]{animation:up .25s ease-out}@k
 @supports not (color:light-dark(#fff,#000)){:root{--wall:#ffc2cc;--wall2:#ffd8d2;--wink:#4a1030}#table{--w:#ffd76a;--ti:#43260c}.side2 #hseg{color:#43260c}}
 @media(max-height:640px){#gbowl{height:150px}#axo4{width:140px}#gtop{padding:4px 0 8px}}
 @media(max-height:640px){#tank .say,#table .say{--hw:120px}}
-#far{margin:0;padding-left:22px;display:grid;gap:22px}#far li>*{margin-top:8px}#far li>b{margin:0}#far a.act{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:800;border-radius:14px;padding:0 18px;color:var(--sink)}#fcode{display:block;width:100%;font:13px monospace;border:0;border-radius:12px;padding:10px;background:#f2fdfd;color:#06363f;word-break:break-all}
+#far{margin:0;padding-left:22px;display:grid;gap:22px}#far li>*{margin-top:8px}#far li>b{margin:0}#far a.act{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:800;border-radius:14px;padding:0 18px;color:var(--sink)}#fad{display:block;width:100%;font-size:16px}#fon[hidden],#far li[hidden]{display:none}
 </style></head><body>
 <svg id="xdefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="xh" cx=".4" cy=".2" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#6b1250" stop-opacity="0"/><stop offset="1" stop-color="#6b1250" stop-opacity=".46"/></radialGradient><linearGradient id="xb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b1250" stop-opacity=".48"/><stop offset=".35" stop-color="#6b1250" stop-opacity="0"/><stop offset=".7" stop-color="#6b1250" stop-opacity="0"/><stop offset="1" stop-color="#6b1250" stop-opacity=".22"/></linearGradient><radialGradient id="xi" cx=".5" cy=".9" r=".75"><stop offset="0" stop-color="#b8487e"/><stop offset=".55" stop-color="#561a4c"/><stop offset="1" stop-color="#2b0c28"/></radialGradient><radialGradient id="xr" cx=".42" cy=".38" r=".66"><stop offset=".82" stop-color="#bff6ff" stop-opacity="0"/><stop offset="1" stop-color="#bff6ff" stop-opacity=".55"/></radialGradient><radialGradient id="xs"><stop offset="0" stop-color="#1b0620" stop-opacity=".42"/><stop offset=".55" stop-color="#1b0620" stop-opacity=".2"/><stop offset="1" stop-color="#1b0620" stop-opacity="0"/></radialGradient><clipPath id="xc"><path d="M150 40C212 40 248 70 248 106C248 144 206 160 150 160S52 144 52 106C52 70 88 40 150 40Z"/></clipPath></defs></svg>
 <main id="main">
@@ -254,7 +254,7 @@ dialog::backdrop{background:#021a20b0}dialog[open]{animation:up .25s ease-out}@k
     <label for="wm">Durée de la pause avant de se resservir<select id="wm"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option></select></label>
     <label class="c"><input id="aon" type="checkbox">Me poser la question le soir</label>
     <label for="aat">À quelle heure<input id="aat" type="time"></label><p class="soft">La question s'affiche à cette heure-là si Bulle est ouverte, sinon à ta prochaine ouverture avant le coucher. Masquer ce côté n'efface pas ton calendrier.</p></div></div></section></div>
-<div class="view" id="v-reglages-alertes" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Notifications et calendrier</h2><div class="set"><p class="soft" id="how">Pour être prévenu·e même quand Bulle est fermée, suis les trois étapes ci-dessous, une seule fois.</p><p id="nst" role="status"></p><ol id="far" hidden><li><b>Créer mon code</b><p class="soft">Il contient tes horaires et l'adresse de ce téléphone. Ne le partage avec personne.</p><button class="act" id="fgo">Créer mon code</button><textarea id="fcode" readonly rows="3" aria-label="Mon code" hidden></textarea><button class="act" id="fcp" hidden>Copier le code</button></li><li><b>Le coller sur GitHub</b><p class="soft">Dans « Name », écris BULLE. Dans « Secret », colle le code, puis touche « Add secret ».</p><a class="act" id="fse" target="_blank" rel="noopener">Ouvrir GitHub</a></li><li><b>Envoyer un essai</b><p class="soft">Touche « Run workflow », puis le bouton vert. Ferme Bulle : la notification arrive en une minute environ.</p><a class="act" id="fru" target="_blank" rel="noopener">Lancer l'essai</a></li></ol><p id="fst" role="status"></p><p class="soft">GitHub envoie les rappels aux heures prévues, souvent avec 5 à 30 minutes de retard. Bulle doit être installée sur l'écran d'accueil. En secours, les rappels du calendrier sonnent à l'heure exacte ; supprime les anciens si tu changes tes horaires.</p><div class="row"><button class="act" id="ins" hidden></button><button class="act" id="ntf" hidden>Autoriser les notifications</button><button class="act" id="ics" hidden>Rappels pour mon calendrier</button><button id="tst" style="background:#ffffff24">Tester un rappel</button></div></div></div></section></div><div class="view" id="v-reglages-donnees" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Mes données</h2><div class="set"><p id="sav"></p><p class="soft">Ton historique reste sur cet appareil. Il disparaît si tu supprimes l'app ou effaces les données du site. Seul l'aquarium à deux, si tu l'utilises, envoie ton total d'eau, chiffré.</p></div></div></section></div>
+<div class="view" id="v-reglages-alertes" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Notifications et calendrier</h2><div class="set"><p class="soft" id="how">Pour être prévenu·e même quand Bulle est fermée, connecte ton petit serveur de rappels, une seule fois.</p><p id="nst" role="status"></p><ol id="far" hidden><li id="fl1"><b>Créer ton serveur</b><p class="soft">C'est gratuit, chez Cloudflare. Connecte-toi, accepte ce qui est proposé, puis touche le bouton pour déployer. À la fin, ouvre l'adresse qui finit par workers.dev et copie-la.</p><a class="act" id="fse" target="_blank" rel="noopener">Ouvrir Cloudflare</a></li><li id="fl2"><b>Coller son adresse ici</b><input id="fad" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://….workers.dev" aria-label="Adresse du serveur"><button class="act" id="fgo">Connecter</button></li></ol><div id="fon" class="row" hidden><button class="act" id="ftry">Essayer, app fermée</button><button class="act" id="foff">Déconnecter</button></div><p id="fst" role="status"></p><p class="soft">Ton serveur connaît seulement les heures de tes rappels, pas ce que tu bois ni ce que tu manges. Bulle doit être installée sur l'écran d'accueil. Si tu utilises aussi les rappels du calendrier, tu seras prévenu·e deux fois.</p><div class="row"><button class="act" id="ins" hidden></button><button class="act" id="ntf" hidden>Autoriser les notifications</button><button class="act" id="ics" hidden>Rappels pour mon calendrier</button><button id="tst" style="background:#ffffff24">Tester un rappel</button></div></div></div></section></div><div class="view" id="v-reglages-donnees" hidden><section><div class="in nar"><a class="back" href="#reglages">‹ Réglages</a><h2>Mes données</h2><div class="set"><p id="sav"></p><p class="soft">Ton historique reste sur cet appareil. Il disparaît si tu supprimes l'app ou effaces les données du site. Seul l'aquarium à deux, si tu l'utilises, envoie ton total d'eau, chiffré.</p></div></div></section></div>
 </main>
 <nav id="tabs" aria-label="Menu"><a href="#accueil" data-t="accueil"><svg viewBox="0 0 24 24"><path d="M3 11L12 3L21 11V21H14V15H10V21H3Z"/></svg>Accueil</a><a href="#suivi" data-t="suivi"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V4M19 20V9"/></svg>Suivi</a><button id="plus" aria-label="Ajouter une boisson"><i><svg viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></svg></i></button><a href="#aquarium" data-t="aquarium"><svg viewBox="0 0 24 24"><path d="M3 12Q9 4 16 12Q9 20 3 12ZM16 12L21 7V17Z"/><path d="M7.500 11.500v.1"/></svg>Aquarium</a><a href="#reglages" data-t="reglages"><svg viewBox="0 0 24 24"><path d="M3 7H11M17 7H21M3 17H7M13 17H21"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/></svg>Réglages</a></nav>
 <dialog id="sheet" aria-label="Ajouter"><div class="top"><div id="stabs" role="group" aria-label="Côté"><button data-s="eau">Eau</button><button data-s="assiette">Assiette</button></div><button id="shx" aria-label="Fermer">×</button></div>
@@ -448,20 +448,20 @@ function render(){
   for(const i in R)$('r-'+i).textContent=R[i];
   tray();far?.();saveState();
 }
-let far=null;
+let far=null,far2=null,srv=null;
 /* Petit résumé lisible par le service worker, pour adapter le texte quand Bulle est fermée */
 function saveState(){if(!('caches'in window))return;const k=key();caches.open('bulle-etat').then(c=>c.put('etat',new Response(JSON.stringify({nom:set.nom,fin:mid(k),ml:sum(days[k]),but:goalOf(),bu:lastDrink(),pause:rt.pause,dodo:rt.nap})))).catch(()=>{})}
 let tm;const TITLE=document.title;
 function tick(){
   if(set.ext){waiting();evening()}
   const n=next(),now=Date.now();
-  if(n&&n<=now&&awake())return remind();
+  if(n&&n<=now&&awake()){if(now-n<9e4)return remind();const l=srv?.ok?(srv.l||[]).filter(t=>t<=now).at(-1)||0:0;rt={...rt,fired:Math.max(n,l,now-set.int*MIN+6e4),due:true};keep('rt',rt);return render()}
   const s=n?Math.max(0,Math.ceil((n-now)/1000)):0,far=s>=7200;
   $('cl').textContent=!n?'Rappels':far?'Prochain rappel à':'Prochain rappel dans';
   $('cd').textContent=!n?'En pause':far?hm(n):(s>=3600?Math.floor(s/3600)+':':'')+p2(Math.floor(s/60)%60)+':'+p2(s%60);
   const e=rt.pause?'Les rappels sont en pause. Touche « Reprendre » sur l\'accueil pour les relancer.':!awake()?'Bulle dort. Prochain rappel à '+hm(n)+'.':set.stp&&reached(days[key()])?'Objectif atteint : prochain rappel demain à '+hm(n)+'.':n>=day(key(),1).W?'Plus de rappel ce soir. Le prochain sera à '+hm(n)+'.':'En ce moment : toutes les '+Math.round(gap())+' minutes. Prochain rappel à '+hm(n)+'.';if($('eff').textContent!==e)$('eff').textContent=e;
   $('pau').lastChild.textContent=rt.pause?'Reprendre':'Pause';$('snz').hidden=rt.pause||!awake()||(set.stp&&reached(days[key()]));if(!$('late').hidden)late();
-  document.title=due()?set.nom+' a soif !':TITLE;
+  document.title=due()?set.nom+' a soif !':TITLE;far2?.();
 }
 let lastM='';
 setInterval(()=>{const m=[key(),view(),awake(),due()].join();if(m!==lastM){lastM=m;render()}else tick()},1000);
@@ -1017,7 +1017,7 @@ const LOCAL={downloads:{save:async({filename,data})=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}}};
 const reg='serviceWorker'in navigator?navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).catch(()=>null):Promise.resolve(null);
 if('Notification'in window){
-  desk={local:true,permissions:{state:async()=>Notification.permission},notification:{show:async({body,title})=>{const w=await reg;if(w)await w.showNotification(title||set.nom+' a soif',{body,icon:'icon-192.png',tag:title||'eau',renotify:true})}}};
+  desk={local:true,permissions:{state:async()=>Notification.permission},notification:{show:async({body,title})=>{if(srv?.ok&&!srv.err&&testing<=Date.now()&&(!title||title==='Ta journée'||title==='Pause terminée'))return;const w=await reg;if(w)await w.showNotification(title||set.nom+' a soif',{body,icon:'icon-192.png',tag:title||'eau',renotify:true})}}};
   const upd=()=>{const s=Notification.permission;$('ntf').hidden=s!=='default';perm({granted:'Autorisées',denied:'Refusées'}[s]||'À autoriser');$('nst').textContent={granted:'Les notifications sont autorisées.',denied:"Les notifications sont refusées. Pour les rétablir, ouvre les réglages du téléphone, puis Notifications, puis Bulle (ou les réglages du site dans ton navigateur)."}[s]||''};upd();document.addEventListener('visibilitychange',upd);
   $('ntf').onclick=async()=>{await Notification.requestPermission();upd();toast(Notification.permission==='granted'?'Notifications autorisées.':'Notifications refusées. Tu peux les autoriser dans les réglages du navigateur.')};
 }
@@ -1025,29 +1025,54 @@ else{perm('À installer');$('nst').textContent="Sur iPhone, les notifications ma
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('ins').textContent='Installer Bulle';$('ins').hidden=false;$('ins').onclick=async()=>{await e.prompt();$('ins').hidden=true}});
 addEventListener('appinstalled',()=>$('ins').hidden=true);
 navigator.storage?.persist?.().catch(()=>{});
-/* Notifications app fermée : le téléphone crée sa clé, GitHub envoie (voir .github/rappels.mjs) */
+/* Notifications app fermée : Bulle confie les heures des prochains rappels au petit serveur de la personne (voir serveur/) */
 if('PushManager'in window&&'Notification'in window){
-  const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
-  const plan=()=>[set.wk,set.bd,set.we?set.wk2:set.wk,set.we?set.bd2:set.bd,set.int,set.qt,Intl.DateTimeFormat().resolvedOptions().timeZone];
-  const [own]=location.hostname.split('.'),rep=location.pathname.split('/')[1],gh='https://github.com/'+own+'/'+rep;
-  let pu=read('push',null);$('far').hidden=false;$('fse').href=gh+'/settings/secrets/actions/new';$('fru').href=gh+'/actions/workflows/rappels.yml';
-  const show=()=>{const c=btoa(JSON.stringify({e:pu.e,p:pu.p,a:pu.a,k:pu.k,h:plan()}));$('fcode').value=c;$('fcode').hidden=$('fcp').hidden=false};
-  far=()=>{if(!pu)return;const same=JSON.stringify(plan())===pu.h;if($('fcode').value)show();
-    $('fst').textContent=pu.lost?'Ce téléphone ne reçoit plus les notifications. Refais les étapes 1 et 2.':!pu.h?'Code créé. Il reste à le copier, puis à le coller sur GitHub.':same?'Code copié avec tes horaires actuels.':'Tes horaires ont changé. Recrée le code et remplace celui de GitHub (BULLE, puis le crayon).'};
-  $('fgo').onclick=async()=>{const b=$('fgo');
-    try{
-      if(await Notification.requestPermission()!=='granted'){$('fst').textContent='Les notifications sont refusées. Autorise-les dans les réglages du téléphone, Notifications, Bulle.';return}
-      b.disabled=true;const w=await reg;if(!w)throw 0;
-      let k=pu?.k;if(!k){const g=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),j=await crypto.subtle.exportKey('jwk',g.privateKey);k=[j.d,j.x,j.y]}
-      const raw=x=>Uint8Array.from(atob(x.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0)),pub=new Uint8Array(65);pub[0]=4;pub.set(raw(k[1]),1);pub.set(raw(k[2]),33);
-      const old=await w.pushManager.getSubscription();if(old)await old.unsubscribe();
-      const q=await w.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pub});
-      pu={e:q.endpoint,p:b64(q.getKey('p256dh')),a:b64(q.getKey('auth')),k,h:''};keep('push',pu);show();far();
-    }catch{$('fst').textContent="Le code n'a pas pu être créé. Ouvre Bulle depuis son icône, vérifie ta connexion, puis réessaie."}
+  const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,''),raw=x=>Uint8Array.from(atob(x.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+  let pu=read('push',null),sending=false,again=false,wait2=null,trial=0;srv=read('serveur',null);
+  $('far').hidden=false;$('fse').href='https://deploy.workers.cloudflare.com/?url=https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/tree/main/serveur';
+  /* [heure, genre, 1 si une seule fois] : 0 boire, 1 question du soir, 2 fin de la pause faim. Les 7 jours suivants se répètent si Bulle reste fermée. */
+  const list=()=>{const l=[],k=key(),now=Date.now(),E=n=>day(k,n).B-set.qt*MIN;
+    if(!rt.pause){const n=next(),g=Math.max(15,Math.round(gap()))*MIN,nap=napping()?rt.nap:0;if(n<day(k,1).W)for(let t=Math.max(n,now+5e3);t<=E(0);t+=g)l.push([Math.round(t),0,1]);
+      for(let i=1;i<8;i++)for(let t=day(k,i).W;t<=E(i);t+=set.int*MIN)if(t>=nap)l.push([t,0])}
+    if(set.ext&&set.aon)for(let i=0;i<8;i++){let at=on(dOf(k,i),set.aat);if(at<mid(k,i-1))at=on(dOf(k,i+1),set.aat);if(i===0&&(A(k)||rt.asked===k||at<=now))continue;l.push(i?[at,1]:[at,1,1])}
+    if(set.ext&&rt.wait>now)l.push([rt.wait,2,1]);return l.sort((a,b)=>a[0]-b[0])};
+  /* Ne change que si une heure doit changer, pas à chaque seconde */
+  const mark3=()=>JSON.stringify([pu?.e,key(),rt.fired,rt.pause,rt.snooze,rt.nap>Date.now()&&rt.nap,rt.wait,rt.asked===key(),lastDrink(),sum(days[key()]),goalOf(),!!A(key()),['wk','bd','we','wk2','bd2','int','qt','ada','stp','ext','aon','aat'].map(x=>set[x]),new Date().getTimezoneOffset()]);
+  const post=async o=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12e3);try{const r=await fetch(srv.u,{method:'POST',body:JSON.stringify({id:srv.id,...o}),signal:c.signal,keepalive:true}),j=await r.json();if(!r.ok||j.bulle!==1)throw Error('refus');return j}finally{clearTimeout(t)}};
+  const save2=()=>keep('serveur',srv);
+  const subscribe=async force=>{const w=await reg;if(!w)throw Error('sw');
+    let k=pu?.k;if(!k){const g=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),j=await crypto.subtle.exportKey('jwk',g.privateKey);k=[j.d,j.x,j.y]}
+    let q=await w.pushManager.getSubscription();if(q&&(force||q.endpoint!==pu?.e)){await q.unsubscribe();q=null}
+    if(!q){const pub=new Uint8Array(65);pub[0]=4;pub.set(raw(k[1]),1);pub.set(raw(k[2]),33);q=await w.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pub})}
+    pu={e:q.endpoint,p:b64(q.getKey('p256dh')),a:b64(q.getKey('auth')),k};keep('push',pu)};
+  const sync=async(o={})=>{if(!srv||!pu)return;if(sending){again=true;return}sending=true;const m=mark3(),l=list();
+    try{let j=await post({...pu,l,...o});if(j.perdu){await subscribe(true);j=await post({...pu,l:list(),...o})}
+      srv={...srv,ok:true,err:0,m,l:l.filter(x=>!x[1]).slice(0,90).map(x=>x[0]),der:j.dernier};save2();return j}
+    catch(e){srv={...srv,err:Date.now()};save2();if(o.essai||o.first)throw e}
+    finally{sending=false;far();if(again){again=false;far()}}};
+  const MOT={0:"pas pu joindre le téléphone",403:'refusé (403)',404:'adresse du téléphone expirée',410:'adresse du téléphone expirée'};
+  const state=()=>{const d=srv?.der,hd=d&&new Date(d.t).toLocaleDateString('fr-FR',{weekday:'long'})+' à '+hm(d.t);
+    return !srv?'':Notification.permission!=='granted'?'Les notifications sont bloquées sur ce téléphone.':srv.err?'Le serveur ne répond pas pour le moment. Bulle réessaie toute seule.':!srv.ok?'':'Connecté. Bulle te prévient même fermée.'+(d?d.code>=200&&d.code<300?' Dernier envoi : '+hd+'.':' Dernier envoi raté, '+hd+' : '+(MOT[d.code]||'erreur '+d.code)+'.':'')};
+  far2=()=>far();
+  far=()=>{const on2=!!srv?.ok;$('fon').hidden=!on2;$('fl1').hidden=$('fl2').hidden=on2;const t=state();if(!trial&&t&&$('fst').textContent!==t)$('fst').textContent=t;
+    if(on2&&srv.m!==mark3()&&!(srv.err>Date.now()-6e4)&&Notification.permission==='granted')wait2??=setTimeout(()=>{wait2=null;sync()},900)};
+  $('fgo').onclick=async()=>{const b=$('fgo'),say=t=>{trial=1;$('fst').textContent=t};let u;
+    try{u=new URL(/^https?:/.test($('fad').value.trim())?$('fad').value.trim():'https://'+$('fad').value.trim());if(!u.hostname.includes('.')&&u.hostname!=='localhost')throw 0}catch{return say("Colle d'abord l'adresse de ton serveur. Elle finit par workers.dev.")}
+    if(/(^|\.)(github\.com|github\.io|dash\.cloudflare\.com)$/.test(u.hostname))return say("Ce n'est pas la bonne adresse. Celle du serveur finit par workers.dev.");
+    b.disabled=true;say('Connexion…');
+    try{if(await Notification.requestPermission()!=='granted')return say('Les notifications sont refusées. Autorise-les dans les réglages du téléphone, Notifications, Bulle.');
+      try{await subscribe()}catch{return say("Ce téléphone n'a pas donné d'adresse de notification. Ouvre Bulle depuis son icône, vérifie ta connexion, puis réessaie.")}
+      srv={u:u.origin,id:b64(crypto.getRandomValues(new Uint8Array(24)))};
+      try{await sync({first:1})}catch{srv=null;save2();return say("Aucun serveur de Bulle ne répond à cette adresse. Vérifie-la, ou attends une minute s'il vient d'être créé.")}
+      trial=0;$('fad').value='';toast('Serveur connecté.')}
     finally{b.disabled=false;render()}};
-  $('fcp').onclick=async()=>{show();try{await navigator.clipboard.writeText($('fcode').value)}catch{$('fcode').focus();$('fcode').select();if(!document.execCommand('copy')){toast('Appuie longtemps sur le code pour le copier.');return}}
-    pu.h=JSON.stringify(plan());keep('push',pu);far();toast('Code copié.')};
-  reg.then(async w=>{if(w&&pu&&!await w.pushManager.getSubscription()){pu.lost=true;far()}}).catch(()=>{});
+  $('ftry').onclick=async()=>{trial=1;try{await sync({essai:1});$('fst').textContent='Ferme Bulle maintenant : la notification arrive dans 10 secondes.'}catch{$('fst').textContent="L'essai n'est pas parti : le serveur ne répond pas. Vérifie ta connexion."}setTimeout(()=>{trial=0;sync()},3e4)};
+  $('foff').onclick=async()=>{const b=$('foff');if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='Oui, déconnecter';return setTimeout(()=>{b.dataset.s='';b.textContent='Déconnecter'},4e3)}
+    try{await post({stop:1})}catch{toast("Le serveur ne répond pas. Réessaie avec internet.");return}srv=null;save2();$('fst').textContent='Serveur déconnecté. Tes heures y sont effacées.';b.dataset.s='';b.textContent='Déconnecter';far()};
+  /* Un appui sur la notification ouvre la bonne page */
+  navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.va)location.hash=e.data.va});
+  const back=()=>{if(!srv)return;if(document.hidden){if(srv.ok&&srv.m!==mark3())sync()}else{trial=0;sync()}};document.addEventListener('visibilitychange',back);addEventListener('online',back);
+  reg.then(async w=>{if(w&&srv&&Notification.permission==='granted'){if(!await w.pushManager.getSubscription())await subscribe();sync()}}).catch(()=>{});
 }
 
 keep('rt',rt);render();setup();if(duo){publish();poll()}
